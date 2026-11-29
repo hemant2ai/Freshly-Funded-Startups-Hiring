@@ -1,74 +1,34 @@
 {
-  "checked_at": "2026-11-29T13:46:21Z",
-  "total_urls": 90,
+  "checked_at": "2026-11-29T13:54:44Z",
+  "total_urls": 46,
   "summary": {
-    "ok": 88,
+    "ok": 46,
     "protected": 0,
-    "broken": 2,
+    "broken": 0,
     "unreachable": 0
   },
   "urls": {
-    "https://jobs.ashbyhq.com/harvey": {
+    "https://jobs.ashbyhq.com/cardboard": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/elevenlabs": {
+    "https://jobs.ashbyhq.com/brumby": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/cursor": {
-      "status": "broken",
-      "code": 404
-    },
-    "https://jobs.ashbyhq.com/linear": {
+    "https://jobs.ashbyhq.com/asimov": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/guild": {
+    "https://jobs.ashbyhq.com/autumn": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/composio": {
+    "https://jobs.ashbyhq.com/beyondreachlabs": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/klarify": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/claylabs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/firecrawl": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/modal": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/cognition": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/e2b": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/posthog": {
-      "status": "broken",
-      "code": 404
-    },
-    "https://jobs.ashbyhq.com/sarvam": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/vercel": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/supabase": {
+    "https://cursor.com/careers": {
       "status": "ok",
       "code": 200
     },
@@ -76,11 +36,111 @@
       "status": "ok",
       "code": 200
     },
+    "https://boards.greenhouse.io/preload": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/claylabs": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/cognition": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/vercel": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/complir": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/diligencesquared": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/icarus": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/openwork": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/e2b": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/dispatch": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/elevenlabs": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/composio": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/guild": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://boards.greenhouse.io/limrun": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/fernstone": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/harvey": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/hedge": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/lance": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/linear": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/replit": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/tenor": {
+    "https://jobs.ashbyhq.com/litmushiring": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/onerobot": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/misolabs": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/parameter": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/pocket": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/pax-historia": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/klarify": {
       "status": "ok",
       "code": 200
     },
@@ -88,27 +148,31 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/firecrawl": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/resend": {
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/b12-labs#jobs": {
+    "https://jobs.ashbyhq.com/replit": {
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/a0-dev#jobs": {
+    "https://posthog.com/careers": {
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/cubic#jobs": {
+    "https://jobs.ashbyhq.com/polymath": {
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/e2e#jobs": {
+    "https://jobs.ashbyhq.com/sarvam": {
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/burnt#jobs": {
+    "https://jobs.ashbyhq.com/supabase": {
       "status": "ok",
       "code": 200
     },
@@ -116,255 +180,15 @@
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/idler#jobs": {
+    "https://jobs.ashbyhq.com/tenor": {
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/item#jobs": {
+    "https://jobs.ashbyhq.com/tsenta": {
       "status": "ok",
       "code": 200
     },
-    "https://www.ycombinator.com/companies/horizontal#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/primitive#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/elbic#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/flowscope#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/screenpipe#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/shortkit#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/terranox-ai#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/tenet-industries#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/tasklet-2#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/tesora#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/theorem-2#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/third-chair#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/text-ai#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/thirdlayer#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/the-subvocal-company#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/the-prompting-company#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/toothy-ai#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/torus#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/truthsystems#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/traceroot#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/totalis#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/tsenta#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/turnstone#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/trainloop#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/trata#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/ventura#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/uplane#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/verdant#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/vector-legal#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/vela#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/unsiloed-ai#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/verdun#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/veritus#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/vesence#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/verne-robotics#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/vernius-systems-inc#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/voiceos#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/visibl-semiconductors#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/vouchwealth#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/voygr#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/wayco#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/voltair#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/voyager#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/volaren#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/vulcan-technologies#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/weave-3#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/wardstone#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/wayline#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/wedge#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/wideframe#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/workers-io#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/waddle-labs#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/willow#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/wingman-law#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/zatanna#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/woz#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/zarna#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/youshift#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/zalos#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/zymbly#jobs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://www.ycombinator.com/companies/zolvo#jobs": {
+    "https://jobs.ashbyhq.com/sf-tensor": {
       "status": "ok",
       "code": 200
     }

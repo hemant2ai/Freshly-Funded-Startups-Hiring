@@ -1,25 +1,25 @@
 {
   "ashby_boards": [
-    { "slug": "e2b", "organization": "E2B", "vc_backers": "Y Combinator / Angels", "stage": "Seed", "batch": "YC", "team_size": 12, "website": "https://e2b.dev", "one_liner": "Open-source cloud sandboxes for AI agents" },
-    { "slug": "firecrawl", "organization": "Firecrawl (Mendable)", "vc_backers": "Y Combinator / Nexus", "stage": "Seed", "batch": "YC", "team_size": 15, "website": "https://firecrawl.dev", "one_liner": "Turn entire websites into LLM-ready markdown APIs" },
-    { "slug": "composio", "organization": "Composio", "vc_backers": "Elevation / Lightspeed", "stage": "Seed", "batch": "Seed", "team_size": 28, "website": "https://composio.dev", "one_liner": "Tooling & auth infrastructure for AI agents" },
-    { "slug": "triggerdev", "organization": "Trigger.dev", "vc_backers": "Y Combinator", "stage": "Seed", "batch": "YC W23", "team_size": 12, "website": "https://trigger.dev", "one_liner": "Open-source background jobs & workflows for AI apps" },
-    { "slug": "resend", "organization": "Resend", "vc_backers": "Y Combinator / a16z", "stage": "Seed / Series A", "batch": "YC W23", "team_size": 25, "website": "https://resend.com", "one_liner": "Modern email API built for developers" },
+    { "slug": "e2b", "organization": "E2B", "vc_backers": "Y Combinator / Angels", "stage": "Seed", "batch": "YC", "team_size": 12, "website": "https://e2b.dev", "github_repo": "https://github.com/e2b-dev/e2b", "one_liner": "Open-source cloud sandboxes for AI agents" },
+    { "slug": "firecrawl", "organization": "Firecrawl (Mendable)", "vc_backers": "Y Combinator / Nexus", "stage": "Seed", "batch": "YC", "team_size": 15, "website": "https://firecrawl.dev", "github_repo": "https://github.com/mendableai/firecrawl", "one_liner": "Turn entire websites into LLM-ready markdown APIs" },
+    { "slug": "composio", "organization": "Composio", "vc_backers": "Elevation / Lightspeed", "stage": "Seed", "batch": "Seed", "team_size": 28, "website": "https://composio.dev", "github_repo": "https://github.com/ComposioHQ/composio", "one_liner": "Tooling & auth infrastructure for AI agents" },
+    { "slug": "triggerdev", "organization": "Trigger.dev", "vc_backers": "Y Combinator", "stage": "Seed", "batch": "YC W23", "team_size": 12, "website": "https://trigger.dev", "github_repo": "https://github.com/triggerdotdev/trigger.dev", "one_liner": "Open-source background jobs & workflows for AI apps" },
+    { "slug": "resend", "organization": "Resend", "vc_backers": "Y Combinator / a16z", "stage": "Seed / Series A", "batch": "YC W23", "team_size": 25, "website": "https://resend.com", "github_repo": "https://github.com/resend/resend-node", "one_liner": "Modern email API built for developers" },
     { "slug": "sarvam", "organization": "Sarvam AI", "vc_backers": "Lightspeed / Peak XV", "stage": "Series A", "batch": "Series A", "team_size": 65, "website": "https://www.sarvam.ai", "one_liner": "Full-stack Sovereign & Indic foundational AI platform" },
     { "slug": "cognition", "organization": "Cognition (Devin)", "vc_backers": "Founders Fund / Khosla", "stage": "Series A", "batch": "Series A", "team_size": 45, "website": "https://cognition.ai", "one_liner": "Autonomous AI software engineering systems" },
-    { "slug": "modal", "organization": "Modal Labs", "vc_backers": "Redpoint / Amplify", "stage": "Series A/B", "batch": "Series A/B", "team_size": 45, "website": "https://modal.com", "one_liner": "Serverless Python cloud compute for AI/ML workloads" },
+    { "slug": "modal", "organization": "Modal Labs", "vc_backers": "Redpoint / Amplify", "stage": "Series A/B", "batch": "Series A/B", "team_size": 45, "website": "https://modal.com", "github_repo": "https://github.com/modal-labs/modal-client", "one_liner": "Serverless Python cloud compute for AI/ML workloads" },
     { "slug": "linear", "organization": "Linear", "vc_backers": "Sequoia / Accel", "stage": "Series B", "batch": "Series B", "team_size": 80, "website": "https://linear.app", "one_liner": "Purpose-built tool for modern software teams" },
-    { "slug": "posthog", "organization": "PostHog", "vc_backers": "Y Combinator / GV", "stage": "Series B", "batch": "YC W20", "team_size": 65, "website": "https://posthog.com", "one_liner": "Open-source developer platform & product analytics" },
-    { "slug": "cursor", "organization": "Cursor", "vc_backers": "a16z / Thrive", "stage": "Series B+", "batch": "Series B", "team_size": 60, "website": "https://cursor.com", "one_liner": "AI-native code editor & software creation environment" },
+    { "slug": "posthog", "organization": "PostHog", "vc_backers": "Y Combinator / GV", "stage": "Series B", "batch": "YC W20", "team_size": 65, "website": "https://posthog.com", "career_url": "https://posthog.com/careers", "github_repo": "https://github.com/PostHog/posthog", "one_liner": "Open-source developer platform & product analytics" },
+    { "slug": "cursor", "organization": "Cursor", "vc_backers": "a16z / Thrive", "stage": "Series B+", "batch": "Series B", "team_size": 60, "website": "https://cursor.com", "career_url": "https://cursor.com/careers", "one_liner": "AI-native code editor & software creation environment" },
     { "slug": "claylabs", "organization": "Clay", "vc_backers": "Sequoia / First Round", "stage": "Series B", "batch": "Series B", "team_size": 85, "website": "https://clay.com", "one_liner": "AI data enrichment & GTM automation engine" },
-    { "slug": "supabase", "organization": "Supabase", "vc_backers": "Y Combinator / Coatue / Peak XV", "stage": "Series B", "batch": "YC S20", "team_size": 95, "website": "https://supabase.com", "one_liner": "Open-source Postgres developer platform" },
+    { "slug": "supabase", "organization": "Supabase", "vc_backers": "Y Combinator / Coatue / Peak XV", "stage": "Series B", "batch": "YC S20", "team_size": 95, "website": "https://supabase.com", "github_repo": "https://github.com/supabase/supabase", "one_liner": "Open-source Postgres developer platform" },
     { "slug": "replit", "organization": "Replit", "vc_backers": "a16z / Coatue", "stage": "Series B+", "batch": "Series B", "team_size": 90, "website": "https://replit.com", "one_liner": "Agentic software creation & cloud IDE" },
     { "slug": "harvey", "organization": "Harvey", "vc_backers": "Sequoia / OpenAI", "stage": "Series B", "batch": "Series B", "team_size": 95, "website": "https://harvey.ai", "one_liner": "Generative AI platform for legal & enterprise workflows" },
-    { "slug": "elevenlabs", "organization": "ElevenLabs", "vc_backers": "a16z / Sequoia", "stage": "Series B+", "batch": "Series B", "team_size": 95, "website": "https://elevenlabs.io", "one_liner": "Frontier voice & conversational audio AI" }
+    { "slug": "elevenlabs", "organization": "ElevenLabs", "vc_backers": "a16z / Sequoia", "stage": "Series B+", "batch": "Series B", "team_size": 95, "website": "https://elevenlabs.io", "github_repo": "https://github.com/elevenlabs/elevenlabs-python", "one_liner": "Frontier voice & conversational audio AI" }
   ],
   "greenhouse_boards": [
-    { "slug": "vercel", "organization": "Vercel", "vc_backers": "Accel / GV", "stage": "Series C", "batch": "Accel", "team_size": 95, "website": "https://vercel.com", "one_liner": "Frontend Cloud, Next.js & AI SDK infrastructure" },
-    { "slug": "grafanalabs", "organization": "Grafana Labs", "vc_backers": "Lightspeed / Sequoia", "stage": "Growth", "batch": "Sequoia", "team_size": 95, "website": "https://grafana.com", "one_liner": "Open-source observability & telemetry stack" }
+    { "slug": "vercel", "organization": "Vercel", "vc_backers": "Accel / GV", "stage": "Series C", "batch": "Accel", "team_size": 95, "website": "https://vercel.com", "github_repo": "https://github.com/vercel/next.js", "one_liner": "Frontend Cloud, Next.js & AI SDK infrastructure" },
+    { "slug": "grafanalabs", "organization": "Grafana Labs", "vc_backers": "Lightspeed / Sequoia", "stage": "Growth", "batch": "Sequoia", "team_size": 95, "website": "https://grafana.com", "github_repo": "https://github.com/grafana/grafana", "one_liner": "Open-source observability & telemetry stack" }
   ],
   "lever_boards": [],
   "yc_oss": {
@@ -27,8 +27,8 @@
     "hiring_url": "https://yc-oss.github.io/api/companies/hiring.json",
     "batches_include": ["2025", "2026", "2027"],
     "max_team_size": 80,
-    "probe_ashby_limit": 90,
-    "probe_team_size_cap": 45
+    "probe_ats_limit": 240,
+    "probe_team_size_cap": 60
   },
   "hn_hiring": {
     "enabled": true,

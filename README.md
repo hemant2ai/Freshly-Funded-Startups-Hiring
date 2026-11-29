@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-11-29T13:46:21Z`
+- **Last Auto-Sync:** `2026-11-29T13:54:44Z`
 - **Tracked Fresh Startups Hiring:** `466` startups (**426** lean teams ≤30 people)
-- **Live Startup Openings:** `1352` active roles (**7** Founding Engineer • **679** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`687`), GTM & Growth (`319`), Systems & Infra (`167`), Product & Full-Stack (`106`), AI / ML & Agents (`66`)
-- **Team Size Tiers:** Series A/B (31–100) (`1234`), Early Seed (11–30) (`74`), True Founding (1–10) (`44`)
+- **Live Startup Openings:** `1520` active roles (**110** Effective Founding / Team ≤15 Eng • **794** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`681`), GTM & Growth (`328`), Systems & Infra (`194`), Product & Full-Stack (`163`), AI / ML & Agents (`110`)
+- **Team Size Tiers:** Series A/B (31–100) (`1278`), True Founding (1–10) (`153`), Early Seed (11–30) (`89`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -45,11 +45,17 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
   # Sync live YC, Ashby, Greenhouse, HN & VC RSS feeds
   python updater.py
 
-  # Find Founding Engineer roles at teams <= 30 people
-  python filter.py --role Founding --max-team 30
+  # Find Founding Builders (exact Founding title OR engineering roles at teams <= 15)
+  python filter.py --founding-builder
+
+  # Find startups with open-source GitHub repos (PR Backdoor track)
+  python filter.py --oss --max-team 30
 
   # Find Worldwide / Anywhere roles backed by YC
   python filter.py --vc YC --anywhere
+
+  # Preview webhook digest (Slack/Discord via WEBHOOK_URL)
+  python notify_webhooks.py
 
   # Run unit tests
   python -m unittest discover -s tests -v
@@ -60,38 +66,38 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Latest Open Startup Roles (Auto-Updated)
 
 <!-- RADAR_TABLE:START -->
-| Startup | Role | Track | Batch / Backers | Team | Comp / Equity | Mode | Apply |
+| Startup | Role | Signal | Batch / Backers | Team | Comp / Equity | Mode | Apply |
 |---|---|---|---|---:|---|---|---|
-| **Firecrawl (Mendable)** | Founding Security Engineer | `Founding Engineer` | YC (Y Combinator / Nexus) | 15 | $241k–$266k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/firecrawl/08461a33-1f61-4418-8f7c-fcafbb62e834) |
-| **Klarify** | Founding Product Manager | `Founding Engineer` | Spring 2026 (Y Combinator) | 3 | $150k–$200k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/klarify/f39656b9-75b3-4b62-a99b-7caa2d650d17) |
-| **Cognition (Devin)** | Founding Recruiting Operations Coordinator - APJ | `Founding Engineer` | Series A (Founders Fund / Khosla) | 45 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/cognition/02a11025-60b3-4c06-8bb5-c6c34ddaa878) |
-| **Cognition (Devin)** | Founding GTM Recruiter - Japan | `Founding Engineer` | Series A (Founders Fund / Khosla) | 45 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/cognition/44f70079-6740-42e5-b683-be748fd2f23a) |
-| **Composio** | Founding BDR | `Founding Engineer` | Seed (Elevation / Lightspeed) | 28 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/composio/dd954895-f921-4aeb-b281-8514b1a2516e) |
-| **Composio** | Founding Customer Success Manager | `Founding Engineer` | Seed (Elevation / Lightspeed) | 28 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/composio/0fb566df-a97a-407f-aac6-62433859b719) |
-| **Composio** | Founding Talent Architect | `Founding Engineer` | Seed (Elevation / Lightspeed) | 28 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/composio/45ecceb2-03c3-4b9e-99eb-7c50b3d1c401) |
-| **ElevenLabs** | B2B Marketing - France | `GTM & Growth` | Series B (a16z / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/ElevenLabs/ec95ed66-4bf5-4821-bc69-96e0b1b54c16) |
-| **Harvey** | Associate Commercial Counsel | `Generalist / Ops` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/95d7c087-8283-4e17-937d-2ee363ec95ef) |
-| **Cognition (Devin)** | Regional Sales Director - Enterprise Australia | `GTM & Growth` | Series A (Founders Fund / Khosla) | 45 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/cognition/d5268384-d994-46aa-ac20-e1aee1ffa550) |
-| **Cognition (Devin)** | Regional Sales Director - Thailand | `GTM & Growth` | Series A (Founders Fund / Khosla) | 45 | $180k–$220k | Onsite | [Apply](https://jobs.ashbyhq.com/cognition/dcb48772-f652-4bde-b215-e06bdd4775c3) |
-| **Cognition (Devin)** | Regional Sales Director - South East Asia | `GTM & Growth` | Series A (Founders Fund / Khosla) | 45 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/cognition/8dd3718a-ac33-4292-ada9-e9b82351b6eb) |
-| **Cognition (Devin)** | Regional Sales Director - Digital Native | `GTM & Growth` | Series A (Founders Fund / Khosla) | 45 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/cognition/e36cb07d-a3ea-4468-9ccd-c9e3d913f981) |
-| **ElevenLabs** | Workplace Experience - New York | `Generalist / Ops` | Series B (a16z / Sequoia) | 95 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/ElevenLabs/d2443707-b19e-49c2-b2ec-de0c4c889089) |
-| **ElevenLabs** | Developer Advocate | `GTM & Growth` | Series B (a16z / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/ElevenLabs/969bbf7d-037c-4965-812e-442105ce58c1) |
-| **ElevenLabs** | Company Operations Lead | `Generalist / Ops` | Series B (a16z / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/ElevenLabs/4aaebda4-53be-424c-8246-cde77ff853bb) |
-| **Grafana Labs** | Enterprise Account Executive, Acquisition \| New York \| Remote | `GTM & Growth` | Sequoia (Lightspeed / Sequoia) | 95 | $280k–$310k + Equity | Remote | [Apply](https://job-boards.greenhouse.io/grafanalabs/jobs/6240857004) |
-| **Grafana Labs** | Senior Backend Software Engineer - Loki \| NASA \| Remote | `Systems & Infra` | Sequoia (Lightspeed / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://job-boards.greenhouse.io/grafanalabs/jobs/6229352004) |
-| **Grafana Labs** | Senior Backend Software Engineer - Loki \| US \| Remote | `Systems & Infra` | Sequoia (Lightspeed / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://job-boards.greenhouse.io/grafanalabs/jobs/6229350004) |
-| **Harvey** | Strategic Account Executive, DACH | `GTM & Growth` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/c34ee114-fd2d-4507-9888-711397e037bd) |
-| **PostHog** | Site Reliability Engineer (US - Pacific/mountain time) | `Generalist / Ops` | YC W20 (Y Combinator / GV) | 65 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/PostHog/1464036f-94d5-4dbd-aef8-fe99246a26d4) |
-| **Supabase** | Platform Engineer - Database | `Systems & Infra` | YC S20 (Y Combinator / Coatue / Peak XV) | 95 | Equity Disclosed | Remote | [Apply](https://jobs.ashbyhq.com/supabase/e1880633-5d58-4f38-833e-1bdef24d0bf9) |
-| **ElevenLabs** | Sales Development - UK/I | `GTM & Growth` | Series B (a16z / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/ElevenLabs/ab51c926-63fe-43ff-b7f1-7859e6032b12) |
-| **ElevenLabs** | Field Marketing Manager, Digital Natives | `GTM & Growth` | Series B (a16z / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/ElevenLabs/73818bfa-8a36-4b28-b250-5acaf72e099e) |
-| **ElevenLabs** | Product Marketing - Agents | `AI / ML & Agents` | Series B (a16z / Sequoia) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/ElevenLabs/945abd50-09e6-4adb-b59b-0f0d17b9d507) |
-| **Harvey** | Customer Success Leader, Singapore | `Generalist / Ops` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/0078cf37-4076-47ac-acaa-37a83334b43c) |
-| **Harvey** | Head of Commercial & SMB, APAC | `Generalist / Ops` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/eaa58e64-f64e-4c80-850f-c0bb9972a90b) |
-| **Harvey** | Legal Engineer, Custom Solutions | `GTM & Growth` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/acfe78ba-48f7-4668-b990-44c39f95a8c0) |
-| **E2B** | Business Analytics Engineer | `Generalist / Ops` | YC (Y Combinator / Angels) | 12 | $200k–$250k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/825c8398-7d2f-4614-85c9-1fdc6e86b06b) |
-| **Modal Labs** | Customer Engineer | `Generalist / Ops` | Series A/B (Redpoint / Amplify) | 45 | $150k–$200k | Onsite | [Apply](https://jobs.ashbyhq.com/modal/44b57790-528e-4f97-8613-03564316be8a) |
+| **Render** | Software Engineer, Cloud Infrastructure | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $230k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/a22230e6-803d-4e2e-82f8-ff5f500cdc3d) |
+| **Icarus** | Founding Recruiter | `Exact Founding Title` | Fall 2025 (Y Combinator) | 50 | $130k–$170k + Equity | Onsite | [Apply](https://job-boards.greenhouse.io/icarus/jobs/5475662008) |
+| **Render** | Software Engineer, Platform Security (All Levels) | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $170k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/566c3a20-bfc3-4ba0-a6f4-d378e05a5525) |
+| **Parameter** | Member of Technical Staff, Engineering | `Early Builder (Team 14)` | Winter 2026 (Y Combinator) | 14 | $200k–$300k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/parameter/571cfba3-938d-42fa-815e-8743b5dfa2c6) |
+| **Render** | Software Engineer, Application Security (all levels) | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $170k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/9c7e862a-c9fe-48a8-aaf8-26f8e25c66f5) |
+| **E2B** | Site Reliability Engineer - Platform | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/2a86d352-77a2-4b32-9b36-7a0cef76262f) |
+| **Litmus** | Founding Business Operations | `Exact Founding Title` | Summer 2026 (Y Combinator) | 4 | $70k–$90k | Onsite | [Apply](https://jobs.ashbyhq.com/litmushiring/2555a8fb-a7a2-421e-a97c-9949c2f10cff) |
+| **E2B** | Software Engineer, Infrastructure | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/b183352f-bfbb-42fa-9e8f-a03f42162b74) |
+| **E2B** | Software Engineer, Systems | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/98c4b5ca-05c0-4456-9b86-78fa4922d448) |
+| **Firecrawl (Mendable)** | Platform Partnerships Lead, AI Labs & Agents | `Early Builder (Team 15)` | YC (Y Combinator / Nexus) | 15 | $222k–$240k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/firecrawl/2f8789ea-d359-4e07-9e07-f4935a404f62) |
+| **Litmus** | Founding MTS | `Exact Founding Title` | Summer 2026 (Y Combinator) | 4 | $120k–$180k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/litmushiring/7693e9a2-bc0f-4b43-a5dc-cb2bb27683b3) |
+| **Firecrawl (Mendable)** | Founding Security Engineer | `Exact Founding Title` | YC (Y Combinator / Nexus) | 15 | $241k–$266k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/firecrawl/08461a33-1f61-4418-8f7c-fcafbb62e834) |
+| **Limrun** | Founding Designer | `Exact Founding Title` | Spring 2026 (Y Combinator) | 1 | Seed Equity | Remote | [Apply](https://limrun.com/careers?gh_jid=4508199009) |
+| **Brumby** | Machine Learning Engineer | `Early Builder (Team 3)` | Winter 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/Brumby/2ba9af39-7de2-46b4-a6cc-25d06d1506a1) |
+| **Render** | Brand Designer | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $158k–$194k | Remote | [Apply](https://jobs.ashbyhq.com/render/e95722d4-2c08-42d7-840c-3f718cb515fd) |
+| **Render** | Staff Brand Designer | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $218k–$268k | Remote | [Apply](https://jobs.ashbyhq.com/render/5a36070b-69a7-49c4-a955-8d4447b7d7b4) |
+| **Trigger.dev** | Senior Backend Engineer (Europe) | `Early Builder (Team 12)` | YC W23 (Y Combinator) | 12 | Equity Disclosed | Remote | [Apply](https://jobs.ashbyhq.com/triggerdev/6f0f1783-fb08-4ec6-97d1-3f2c26005faf) |
+| **Trigger.dev** | Compliance & Security Lead | `Early Builder (Team 12)` | YC W23 (Y Combinator) | 12 | Equity Disclosed | Remote | [Apply](https://jobs.ashbyhq.com/triggerdev/d6edd660-0996-4067-8df3-99095476ae76) |
+| **E2B** | Trust & Safety Engineer | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $230k–$290k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/3cbcdcca-41e3-4791-958e-6ab02b82ab19) |
+| **Asimov** | Staff Data Engineer, Lab Data Platform | `Early Builder (Team 3)` | Winter 2026 (Y Combinator) | 3 | $200k–$235k | Remote | [Apply](https://jobs.ashbyhq.com/asimov/477de901-d839-4bbd-b32e-01eaaf093dd8) |
+| **Render** | Engineering Manager, Security | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $200k–$275k | Remote | [Apply](https://jobs.ashbyhq.com/render/73a4d651-dd12-4c12-a695-36593041be63) |
+| **E2B** | Backend Software Engineer - Enterprise | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $175k–$350k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/ad6febd3-7e17-403a-9449-fef78a8bb163) |
+| **Render** | Software Engineer, Network Infrastructure | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $236k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/88cb74a4-bc28-40b1-b792-d3041e3e17d3) |
+| **Render** | Staff/Principal Design Systems Lead | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $218k–$307k | Remote | [Apply](https://jobs.ashbyhq.com/render/05215536-110a-4c96-a03f-a4568c2176dc) |
+| **Parameter** | Technical Content Creator (Security) | `Early Builder (Team 14)` | Winter 2026 (Y Combinator) | 14 | $120k–$170k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/parameter/719aad87-2787-43ae-9ed0-3260b8b6c8e3) |
+| **Pocket** | Founding Account Executive | `Exact Founding Title` | Winter 2026 (Y Combinator) | 35 | $100k–$250k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/pocket/d4f2f5e9-d96b-489d-a641-227169d5b321) |
+| **Pocket** | Founding Account Manager | `Exact Founding Title` | Winter 2026 (Y Combinator) | 35 | $100k–$200k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/pocket/c2453e39-8e17-4f09-9329-30d497c015ec) |
+| **Pocket** | Founding Content Creator | `Exact Founding Title` | Winter 2026 (Y Combinator) | 35 | $120k–$160k | Onsite | [Apply](https://jobs.ashbyhq.com/pocket/363e7a15-cbac-4388-95bf-2b96e6134b12) |
+| **Pocket** | Founding Growth Marketer, B2B | `Exact Founding Title` | Winter 2026 (Y Combinator) | 35 | $150k–$200k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/pocket/75eb72cc-996e-4851-a776-a4e7b85c6e21) |
+| **Autumn** | Founding Engineering Lead | `Exact Founding Title` | Winter 2026 (Y Combinator) | 4 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/autumn/2a0dc8a3-69e9-4dcc-9d68-6b18225ef269) |
 
-*Showing 30 of 1352 live startup roles. Explore all roles, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1520 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->

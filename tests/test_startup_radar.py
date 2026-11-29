@@ -5,6 +5,7 @@ from pathlib import Path
 import filter as radar_filter
 import issue_ingest
 import link_checker
+import notify_webhooks
 import sync_startups
 import updater
 
@@ -19,6 +20,10 @@ class TestStartupRadar(unittest.TestCase):
         self.assertEqual(sync_startups.classify_role_track("Applied AI / LLM Agent Engineer"), "AI / ML & Agents")
         self.assertEqual(sync_startups.classify_role_track("Distributed Systems Rust Engineer"), "Systems & Infra")
 
+        self.assertTrue(sync_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "8"}))
+        self.assertFalse(sync_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "50"}))
+        self.assertEqual(sync_startups.extract_funding_company_hint("OrbitDB raises $8M Seed led by Accel"), "OrbitDB")
+
         self.assertEqual(sync_startups.extract_comp("Base salary $180,000 - $230,000 plus meaningful equity."), "$180k–$230k + Equity")
         self.assertEqual(sync_startups.extract_comp("We offer a $2,000 home office stipend."), "")
         self.assertEqual(updater.parse_min_salary_k("$180k–$230k + Equity"), 180)
@@ -32,9 +37,9 @@ class TestStartupRadar(unittest.TestCase):
             tdir = Path(tmp)
             sources = tdir / "sources.json"
             sources.write_text(
-                '{"ashby_boards":[{"slug":"e2b","organization":"E2B","vc_backers":"YC","stage":"Seed","batch":"YC W24","team_size":12}],'
+                '{"ashby_boards":[{"slug":"e2b","organization":"E2B","vc_backers":"YC","stage":"Seed","batch":"YC W24","team_size":12,"github_repo":"https://github.com/e2b-dev/e2b"}],'
                 '"greenhouse_boards":[{"slug":"vercel","organization":"Vercel","vc_backers":"Accel","stage":"Series C","batch":"Accel","team_size":95}],'
-                '"yc_oss":{"enabled":true,"hiring_url":"https://yc.test/hiring.json","batches_include":["2026"],"max_team_size":50,"probe_ashby_limit":5,"probe_team_size_cap":30},'
+                '"yc_oss":{"enabled":true,"hiring_url":"https://yc.test/hiring.json","batches_include":["2026"],"max_team_size":50,"probe_ats_limit":5,"probe_team_size_cap":30},'
                 '"hn_hiring":{"enabled":true,"search_url":"https://hn.test/search","item_url_template":"https://hn.test/item/{id}","max_items":5},'
                 '"funding_rss":[{"name":"TC","url":"https://rss.test/vc","region":"US"}]}',
                 encoding="utf-8",
@@ -42,18 +47,18 @@ class TestStartupRadar(unittest.TestCase):
 
             def fake_json(url: str):
                 if "ashbyhq.com" in url and "e2b" in url:
-                    return {"jobs": [{"title": "Founding Engineer", "jobUrl": "https://jobs.ashbyhq.com/e2b/1", "location": "Remote", "isRemote": True, "publishedAt": "2026-11-28", "descriptionPlain": "Salary $170k - $220k + equity."}]}
-                if "greenhouse" in url:
+                    return {"jobs": [{"title": "Software Engineer", "jobUrl": "https://jobs.ashbyhq.com/e2b/1", "location": "Remote", "isRemote": True, "publishedAt": "2026-11-28", "descriptionPlain": "Salary $170k - $220k + equity."}]}
+                if "greenhouse" in url and "vercel" in url:
                     return {"jobs": [{"title": "AI SDK Engineer", "absolute_url": "https://vercel.com/jobs/2", "location": {"name": "Remote, US"}, "updated_at": "2026-11-27", "content": "Authorized to work in the United States."}]}
                 if "yc.test" in url:
                     return [{"id": 1, "name": "NanoAI", "slug": "nanoai", "batch": "Winter 2026", "team_size": 4, "stage": "Early", "industries": ["AI"], "one_liner": "Agentic infra", "website": "https://nanoai.dev", "launched_at": 1795800000}]
-                if "ashbyhq.com" in url and "nanoai" in url:
-                    return {"jobs": [{"title": "Founding AI Engineer", "jobUrl": "https://jobs.ashbyhq.com/nanoai/9", "location": "Anywhere", "isRemote": True, "publishedAt": "2026-11-29"}]}
+                if "greenhouse" in url and "nanoai" in url:
+                    return {"jobs": [{"title": "Founding AI Engineer", "absolute_url": "https://boards.greenhouse.io/nanoai/jobs/9", "location": {"name": "Anywhere"}, "updated_at": "2026-11-29"}]}
                 if "hn.test/search" in url:
                     return {"hits": [{"objectID": "999", "title": "Ask HN: Who is hiring? (November 2026)"}]}
                 if "hn.test/item" in url:
                     return {"children": [{"id": 1001, "author": "cto_alice", "text": "NanoAI (YC W26) | Founding Engineer | Remote | founders@nanoai.dev", "created_at": "2026-11-20"}]}
-                return {}
+                raise ValueError("not found")
 
             def fake_text(url: str):
                 return '<?xml version="1.0"?><rss><channel><item><title>Acme AI raises $8M Seed led by Sequoia</title><link>https://techcrunch.com/acme-seed</link><pubDate>2026-11-28</pubDate></item></channel></rss>'
@@ -63,10 +68,24 @@ class TestStartupRadar(unittest.TestCase):
             self.assertEqual(len(res["hn_threads"]), 1)
             self.assertEqual(len(res["funding_news"]), 1)
 
-            small_founding = radar_filter.filter_jobs(res["jobs"], role_track="Founding", max_team=15)
-            self.assertEqual(len(small_founding), 2)
+            builders = radar_filter.filter_jobs(res["jobs"], founding_builder=True)
+            self.assertEqual(len(builders), 2)
+            oss_jobs = radar_filter.filter_jobs(res["jobs"], oss_only=True)
+            self.assertEqual(len(oss_jobs), 1)
             anywhere = radar_filter.filter_jobs(res["jobs"], anywhere_only=True)
             self.assertEqual(len(anywhere), 2)
+
+            digest = notify_webhooks.build_digest(
+                {
+                    "as_of_date": "2026-11-29",
+                    "total_startups": 3,
+                    "total_jobs": 3,
+                    "founding_count": 2,
+                    "jobs": [{**j, "is_founding_builder": sync_startups.is_effective_founding(j), "salary_min_k": 170} for j in res["jobs"]],
+                    "funding_news": res["funding_news"],
+                }
+            )
+            self.assertIn("E2B", digest)
 
             rss_p = tdir / "feed.xml"
             updater.generate_rss_feed(res["jobs"], rss_path=rss_p)

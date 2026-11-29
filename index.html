@@ -136,8 +136,8 @@
   <section class="kpi-grid">
     <div class="kpi-card"><div class="kpi-label">Tracked Funded Startups</div><div class="kpi-value" id="kpi-startups">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Live Open Roles</div><div class="kpi-value" style="color:var(--accent)" id="kpi-jobs">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Founding Engineer Roles</div><div class="kpi-value" style="color:var(--purple)" id="kpi-founding">—</div></div>
-    <div class="kpi-card"><div class="kpi-label">Lean Teams (≤30 People)</div><div class="kpi-value" style="color:var(--green)" id="kpi-lean">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Founding Builders (≤15 / Title)</div><div class="kpi-value" style="color:var(--purple)" id="kpi-founding">—</div></div>
+    <div class="kpi-card"><div class="kpi-label">Open-Source PR Backdoors</div><div class="kpi-value" style="color:var(--green)" id="kpi-oss">—</div></div>
     <div class="kpi-card"><div class="kpi-label">Salary Disclosed</div><div class="kpi-value" style="color:var(--amber)" id="kpi-comp">—</div></div>
     <div class="kpi-card"><div class="kpi-label">My Pipeline (Saved / Active)</div><div class="kpi-value" id="kpi-tracker">0 / 0</div></div>
   </section>
@@ -154,7 +154,8 @@
   <section id="tab-jobs" class="panel active">
     <div class="chips" id="quick-chips">
       <button class="chip active" data-chip="all">All Startup Roles</button>
-      <button class="chip" data-chip="founding">Founding Engineer</button>
+      <button class="chip" data-chip="founding">Founding Builders (≤15 / Title)</button>
+      <button class="chip" data-chip="oss">OSS PR Backdoor</button>
       <button class="chip" data-chip="t10">True Founding (Team ≤10)</button>
       <button class="chip" data-chip="t30">Early Seed (Team ≤30)</button>
       <button class="chip" data-chip="yc">Y Combinator</button>
@@ -305,7 +306,9 @@
       <div class="card">
         <h2 style="margin-top:0">Red-Flag Audit &amp; Exit Dilution Simulator</h2>
         <div id="eq-flags" style="display:grid;gap:8px;margin-bottom:12px"></div>
-        <div id="eq-sim" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:0.84rem;display:grid;gap:5px"></div>
+        <div id="eq-sim" style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:0.84rem;display:grid;gap:5px;margin-bottom:12px"></div>
+        <h3 style="margin:0 0 8px;font-size:0.95rem">Founder Due-Diligence Checklist (<span id="dd-pct">0%</span>)</h3>
+        <div id="dd-list"></div>
       </div>
     </div>
   </section>
@@ -436,7 +439,8 @@ function applyJobFilters() {
 
   filteredJobs = (hub.jobs || []).filter(j => {
     const tnum = Number(j["Team Size"]) || 999;
-    if (activeChip === "founding" && j["Role Track"] !== "Founding Engineer") return false;
+    if (activeChip === "founding" && !j.is_founding_builder && j["Role Track"] !== "Founding Engineer") return false;
+    if (activeChip === "oss" && !(j["OSS Repo"] || "").trim()) return false;
     if (activeChip === "t10" && tnum > 10) return false;
     if (activeChip === "t30" && tnum > 30) return false;
     if (activeChip === "yc" && !`${j["VC Backers"]} ${j["Batch / Round"]}`.toLowerCase().includes("yc") && !j["VC Backers"].toLowerCase().includes("y combinator")) return false;
@@ -450,14 +454,14 @@ function applyJobFilters() {
     if (maxTeam > 0 && tnum > maxTeam) return false;
     if (mode && j["Work Mode"] !== mode) return false;
     if (geo && j["Geo Scope"] !== geo) return false;
-    if (q && !`${j.Company} ${j["Role/Title"]} ${j["Role Track"]} ${j["VC Backers"]} ${j["Batch / Round"]} ${j.Location}`.toLowerCase().includes(q)) return false;
+    if (q && !`${j.Company} ${j["Role/Title"]} ${j["Role Track"]} ${j["Founding Signal"] || ""} ${j["VC Backers"]} ${j["Batch / Round"]} ${j.Location}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
   if (sort === "team") filteredJobs.sort((a, b) => (Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999));
   else if (sort === "salary") filteredJobs.sort((a, b) => (b.salary_min_k || 0) - (a.salary_min_k || 0));
   else if (sort === "newest") filteredJobs.sort((a, b) => (b["Posted Date"] || "").localeCompare(a["Posted Date"] || ""));
-  else filteredJobs.sort((a, b) => ((b["Role Track"] === "Founding Engineer" ? 1 : 0) - (a["Role Track"] === "Founding Engineer" ? 1 : 0)) || ((Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999)));
+  else filteredJobs.sort((a, b) => ((b.is_founding_builder ? 1 : 0) - (a.is_founding_builder ? 1 : 0)) || ((Number(a["Team Size"]) || 999) - (Number(b["Team Size"]) || 999)));
 
   jPage = 1;
   syncUrl();
@@ -474,12 +478,13 @@ function renderJobs() {
   document.getElementById("jobs-tbody").innerHTML = rows.map(j => {
     const k = roleKey(j), st = trMap[k] || {}, isC = cmpIds.includes(k);
     const tierCls = (j["Size Tier"] || "").includes("True Founding") ? "p-found" : ((j["Size Tier"] || "").includes("Early") ? "p-green" : "p-gray");
-    const trkCls = j["Role Track"] === "Founding Engineer" ? "p-found" : "p-ai";
+    const trkCls = j.is_founding_builder ? "p-found" : "p-ai";
+    const hnSearch = `https://hn.algolia.com/?q=${encodeURIComponent(j.Company)}`;
     return `
       <tr>
-        <td><strong>${esc(j.Company)}</strong><span class="small-sub">${esc(j.Source)}</span></td>
-        <td><strong>${esc(j["Role/Title"])}</strong><span class="small-sub">${esc(j["Posted Date"])}</span></td>
-        <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span></td>
+        <td><strong>${esc(j.Company)}</strong><span class="small-sub">${esc(j.Source)} ${j["OSS Repo"] ? `• <a href="${esc(j["OSS Repo"])}" target="_blank" style="color:#86efac">GitHub PR ↗</a>` : ""}</span></td>
+        <td><strong>${esc(j["Role/Title"])}</strong><span class="small-sub">${esc(j["Posted Date"])} • <a href="${hnSearch}" target="_blank" style="color:var(--accent)">HN Founders ↗</a></span></td>
+        <td><span class="pill ${trkCls}">${esc(j["Role Track"])}</span>${j.is_founding_builder ? `<span class="small-sub" style="color:#e9d5ff">${esc(j["Founding Signal"])}</span>` : ""}</td>
         <td><strong>${esc(j["Batch / Round"])}</strong><span class="small-sub">${esc(j["VC Backers"])}</span></td>
         <td><span class="pill ${tierCls}">${esc(j["Size Tier"])}</span><span class="small-sub">Team: ${esc(j["Team Size"])}</span></td>
         <td style="color:${j.salary_min_k > 0 ? "#4ade80" : "var(--muted)"}">${esc(j["Salary / Equity"] || "Equity Disclosed")}</td>
@@ -532,6 +537,7 @@ function renderStartups() {
         <td>${cnt > 0 ? `<button class="btn btn-sm btn-stage" onclick="jumpStartup('${esc(s.Company)}')">${cnt} Live Roles</button>` : `<span class="small-sub">${esc(s["ATS Source"])}</span>`}</td>
         <td style="white-space:nowrap">
           <a class="btn btn-sm" href="${esc(s.Website)}" target="_blank">Site</a>
+          ${s["OSS Repo"] ? `<a class="btn btn-sm" href="${esc(s["OSS Repo"])}" target="_blank">GitHub</a>` : ""}
           <a class="btn btn-primary btn-sm" href="${esc(s["Career Link"])}" target="_blank">Careers</a>
         </td>
       </tr>`;
@@ -651,7 +657,7 @@ fetch("data/startups_hub.json")
     document.getElementById("kpi-startups").textContent = d.total_startups || 0;
     document.getElementById("kpi-jobs").textContent = d.total_jobs || 0;
     document.getElementById("kpi-founding").textContent = d.founding_count || 0;
-    document.getElementById("kpi-lean").textContent = d.early_team_jobs || 0;
+    document.getElementById("kpi-oss").textContent = d.oss_jobs_count || 0;
     document.getElementById("kpi-comp").textContent = d.disclosed_comp_count || 0;
     document.getElementById("last-updated").textContent = `Synced ${(d.generated_at || "").slice(0, 10)}`;
     if (d.link_health?.total_urls) {
@@ -683,7 +689,27 @@ fetch("data/startups_hub.json")
     updateOutreach();
   }).catch(() => {});
 
-updateKpis(); renderPipe(); runEquityAudit(); updateOutreach();
+const DD_KEY = "fresh_startups_dd_v1";
+const DD_ITEMS = [
+  "Verified exact runway months (e.g. >18 months cash left at current burn)",
+  "Confirmed fully-diluted share count + option pool size (not just raw %)",
+  "Extended post-termination exercise window (5–10 years written, not 90 days)",
+  "Double-trigger acceleration included on change-of-control / acquisition",
+  "Checked current 409A strike price & ISO vs NSO tax structure",
+];
+function renderDdList() {
+  let s = {}; try { s = JSON.parse(localStorage.getItem(DD_KEY) || "{}"); } catch {}
+  const done = DD_ITEMS.filter((_, i) => s[i]).length;
+  document.getElementById("dd-pct").textContent = `${Math.round((done / DD_ITEMS.length) * 100)}%`;
+  document.getElementById("dd-list").innerHTML = DD_ITEMS.map((t, i) => `
+    <label style="display:flex;gap:8px;align-items:center;padding:7px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;cursor:pointer;font-size:0.78rem">
+      <input type="checkbox" ${s[i] ? "checked" : ""} onchange="toggleDd(${i}, this.checked)" style="width:auto">
+      <span>${esc(t)}</span>
+    </label>`).join("");
+}
+window.toggleDd = (i, v) => { let s = {}; try { s = JSON.parse(localStorage.getItem(DD_KEY) || "{}"); } catch {} s[i] = v; localStorage.setItem(DD_KEY, JSON.stringify(s)); renderDdList(); };
+
+updateKpis(); renderPipe(); runEquityAudit(); renderDdList(); updateOutreach();
 </script>
 </body>
 </html>

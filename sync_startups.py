@@ -1,4 +1,4 @@
-"""Live data pipeline: YC OSS API, Seed/Series A Ashby & Greenhouse boards, HN Hiring & VC RSS."""
+"""Live data pipeline: YC OSS multi-ATS discovery, Seed/Series A boards, HN Hiring & VC RSS."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import html
 import json
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -14,12 +15,15 @@ from pathlib import Path
 from typing import Any
 
 USER_AGENT = "Freshly-Funded-Startups-Bot/1.0 (+https://github.com/hemant2ai/Freshly-Funded-Startups-Hiring)"
-DEFAULT_TIMEOUT = 10
+DEFAULT_TIMEOUT = 8
 
 _SAL_RE = re.compile(
     r"(?P<sym>[$€£])\s*(?P<lo>\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])\s*(?:-|–|—|to)\s*(?P<sym2>[$€£])?\s*(?P<hi>\d{2,3}(?:,\d{3})+|\d{2,3}\s*[kK])"
 )
 _FUNDING_RE = re.compile(r"\b(raises?|raised|secures?|secured|closes?|seed|series\s+[abc]|funding|\$\d+(?:\.\d+)?[mb])\b", re.I)
+_COMPANY_HEADLINE_RE = re.compile(r"^([A-Z][A-Za-z0-9.\- ]{1,32}?)\s+(?:raises?|secures?|closes?|lands?|nabs?)\b")
+
+_ENG_TRACKS = {"Founding Engineer", "AI / ML & Agents", "Systems & Infra", "Product & Full-Stack"}
 
 
 def _fetch_text(url: str, timeout: int = DEFAULT_TIMEOUT) -> str:
@@ -53,15 +57,25 @@ def classify_role_track(title: str) -> str:
     t = (title or "").lower()
     if any(k in t for k in ("founding", "0 to 1", "0-to-1", "employee #1", "first engineer")):
         return "Founding Engineer"
-    if any(k in t for k in ("ai ", "ai/", "ml", "machine learning", "llm", "agent", "research scientist", "inference", "applied scientist")):
+    if any(k in t for k in ("ai ", "ai/", "ml", "machine learning", "llm", "agent", "research scientist", "inference", "applied scientist", "forward deployed")):
         return "AI / ML & Agents"
-    if any(k in t for k in ("systems", "distributed", "rust", "kernel", "infra", "platform", "sre", "devops", "security", "backend")):
+    if any(k in t for k in ("systems", "distributed", "rust", "kernel", "infra", "platform", "sre", "devops", "security", "backend", "member of technical staff")):
         return "Systems & Infra"
-    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "designer", "design engineer", "product manager", "ios", "android")):
+    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "designer", "design engineer", "product manager", "software engineer", "ios", "android")):
         return "Product & Full-Stack"
     if any(k in t for k in ("gtm", "growth", "sales", "account executive", "marketing", "solutions", "devrel", "developer advocate")):
         return "GTM & Growth"
     return "Generalist / Ops"
+
+
+def is_effective_founding(row: dict[str, Any]) -> bool:
+    """True if explicit Founding Engineer title OR an engineering role at a lean team <= 15."""
+    if row.get("Role Track") == "Founding Engineer":
+        return True
+    ts_raw = str(row.get("Team Size") or "")
+    if ts_raw.isdigit() and int(ts_raw) <= 15 and row.get("Role Track") in _ENG_TRACKS:
+        return True
+    return False
 
 
 def _parse_sal_tok(tok: str) -> int | None:
@@ -81,13 +95,11 @@ def _fmt_k(lo: int, hi: int | None, cur: str = "$") -> str:
 
 
 def extract_comp(text: str, ashby_comp: Any = None) -> str:
-    """Extract salary range and optional + Equity flag."""
     sal_str = ""
     if isinstance(ashby_comp, dict):
         for comp in ashby_comp.get("summaryComponents") or []:
             if isinstance(comp, dict) and str(comp.get("compensationType") or "").lower() == "salary":
-                lo = comp.get("minValue")
-                hi = comp.get("maxValue")
+                lo, hi = comp.get("minValue"), comp.get("maxValue")
                 if lo:
                     cur = "€" if str(comp.get("currencyCode") or "").upper() == "EUR" else ("£" if str(comp.get("currencyCode") or "").upper() == "GBP" else "$")
                     sal_str = _fmt_k(int(lo), int(hi) if hi else None, cur)
@@ -156,7 +168,7 @@ def _parse_date(val: Any) -> str:
 
 def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str, source: str, comp_str: str, mode: str, geo: str) -> dict[str, str]:
     tsize = int(meta.get("team_size") or 0)
-    return {
+    row = {
         "Company": str(meta["organization"]),
         "Role/Title": title,
         "Role Track": classify_role_track(title),
@@ -165,7 +177,9 @@ def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str,
         "VC Backers": str(meta.get("vc_backers") or "Y Combinator"),
         "Team Size": str(tsize) if tsize else "N/A",
         "Size Tier": classify_size_tier(tsize),
+        "Founding Signal": "",
         "Salary / Equity": comp_str,
+        "OSS Repo": str(meta.get("github_repo") or ""),
         "Location": loc or "San Francisco / Remote",
         "Work Mode": mode,
         "Geo Scope": geo,
@@ -173,6 +187,13 @@ def _job_row(meta: dict[str, Any], title: str, loc: str, link: str, posted: str,
         "Application Link": link,
         "Source": source,
     }
+    if row["Role Track"] == "Founding Engineer":
+        row["Founding Signal"] = "Exact Founding Title"
+    elif is_effective_founding(row):
+        row["Founding Signal"] = f"Early Builder (Team {tsize})"
+    else:
+        row["Founding Signal"] = row["Size Tier"]
+    return row
 
 
 def fetch_ashby_startup(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
@@ -211,8 +232,43 @@ def fetch_greenhouse_startup(board: dict[str, Any], fetch_json: Any = _fetch_jso
     return out
 
 
+def _domain_stem(website: str) -> str:
+    try:
+        host = urllib.parse.urlparse(website).netloc.lower().lstrip("www.")
+        stem = host.split(".")[0]
+        return re.sub(r"[^a-z0-9-]", "", stem)
+    except Exception:
+        return ""
+
+
+def _probe_multi_ats(meta: dict[str, Any], fetch_json: Any) -> tuple[str, str, list[dict[str, str]]]:
+    """Probe Ashby (slug + domain stem) then Greenhouse for a startup."""
+    slugs = []
+    if meta.get("slug"):
+        slugs.append(str(meta["slug"]))
+    stem = _domain_stem(str(meta.get("website") or ""))
+    if stem and stem not in slugs:
+        slugs.append(stem)
+
+    for cand in slugs:
+        try:
+            jobs = fetch_ashby_startup({**meta, "slug": cand}, fetch_json=fetch_json)
+            if jobs:
+                return "Ashby (Auto-Discovered)", f"https://jobs.ashbyhq.com/{cand}", jobs
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
+            pass
+
+    for cand in slugs[:1]:
+        try:
+            jobs = fetch_greenhouse_startup({**meta, "slug": cand}, fetch_json=fetch_json)
+            if jobs:
+                return "Greenhouse (Auto-Discovered)", f"https://boards.greenhouse.io/{cand}", jobs
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
+            pass
+    return "", "", []
+
+
 def fetch_yc_oss_startups(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
-    """Pull recent hiring YC startups and probe small-team Ashby boards."""
     if not cfg.get("enabled", True):
         return [], []
     all_yc = fetch_json(cfg["hiring_url"])
@@ -227,18 +283,15 @@ def fetch_yc_oss_startups(cfg: dict[str, Any], fetch_json: Any = _fetch_json) ->
             selected.append(c)
 
     selected.sort(key=lambda c: (int(c.get("launched_at") or 0), -int(c.get("team_size") or 999)), reverse=True)
-
-    probe_cap = int(cfg.get("probe_ashby_limit", 90))
-    team_cap = int(cfg.get("probe_team_size_cap", 45))
+    probe_cap = int(cfg.get("probe_ats_limit", cfg.get("probe_ashby_limit", 240)))
+    team_cap = int(cfg.get("probe_team_size_cap", 60))
     probe_targets = [c for c in selected if int(c.get("team_size") or 0) <= team_cap][:probe_cap]
 
     jobs: list[dict[str, str]] = []
-    ashby_hits: set[str] = set()
+    discovered: dict[str, tuple[str, str]] = {}
 
-    def _probe(comp: dict[str, Any]) -> tuple[str, list[dict[str, str]]]:
+    def _run_probe(comp: dict[str, Any]) -> tuple[str, str, str, list[dict[str, str]]]:
         slug = str(comp.get("slug") or "").strip()
-        if not slug:
-            return "", []
         meta = {
             "slug": slug,
             "organization": comp.get("name") or slug,
@@ -249,25 +302,21 @@ def fetch_yc_oss_startups(cfg: dict[str, Any], fetch_json: Any = _fetch_json) ->
             "website": comp.get("website") or "",
             "one_liner": comp.get("one_liner") or "",
         }
-        try:
-            res = fetch_ashby_startup(meta, fetch_json=fetch_json)
-            return slug, res
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
-            return slug, []
+        ats, curl, found = _probe_multi_ats(meta, fetch_json)
+        return slug, ats, curl, found
 
-    with ThreadPoolExecutor(max_workers=14) as pool:
-        for slug, res in pool.map(_probe, probe_targets):
-            if res:
-                ashby_hits.add(slug)
-                jobs.extend(res)
+    with ThreadPoolExecutor(max_workers=18) as pool:
+        for slug, ats, curl, found in pool.map(_run_probe, probe_targets):
+            if found:
+                discovered[slug] = (ats, curl)
+                jobs.extend(found)
 
     directory_entries: list[dict[str, Any]] = []
     for c in selected:
         slug = str(c.get("slug") or "")
         website = str(c.get("website") or "").strip()
         yc_url = str(c.get("url") or f"https://www.ycombinator.com/companies/{slug}").strip()
-        ats = "Ashby (Auto-Discovered)" if slug in ashby_hits else "YC Work at a Startup"
-        career = f"https://jobs.ashbyhq.com/{slug}" if slug in ashby_hits else f"{yc_url}#jobs"
+        ats, career = discovered.get(slug, ("YC Work at a Startup", f"{yc_url}#jobs"))
         directory_entries.append(
             {
                 "Company": str(c.get("name") or slug),
@@ -279,6 +328,7 @@ def fetch_yc_oss_startups(cfg: dict[str, Any], fetch_json: Any = _fetch_json) ->
                 "Industry": ", ".join((c.get("industries") or [])[:2]) or str(c.get("industry") or "Tech / AI"),
                 "One-Liner": str(c.get("one_liner") or "")[:160],
                 "ATS Source": ats,
+                "OSS Repo": "",
                 "Website": website if website.startswith(("http://", "https://")) else yc_url,
                 "Career Link": career,
                 "Source URL": yc_url,
@@ -325,6 +375,11 @@ def fetch_hn_hiring(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> list[
     return out
 
 
+def extract_funding_company_hint(title: str) -> str:
+    m = _COMPANY_HEADLINE_RE.match((title or "").strip())
+    return m.group(1).strip() if m else ""
+
+
 def fetch_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
     articles: list[dict[str, str]] = []
     for feed in feeds:
@@ -337,14 +392,13 @@ def fetch_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetch_text
             title = html.unescape((item.findtext("title") or "").strip())
             link = (item.findtext("link") or "").strip()
             pub = (item.findtext("pubDate") or "").strip()
-            if not title or not link.startswith(("http://", "https://")):
-                continue
-            if not _FUNDING_RE.search(title):
+            if not title or not link.startswith(("http://", "https://")) or not _FUNDING_RE.search(title):
                 continue
             articles.append(
                 {
                     "source": feed["name"],
                     "region": feed["region"],
+                    "company_hint": extract_funding_company_hint(title),
                     "title": title,
                     "link": link,
                     "published": pub[:22],
@@ -367,6 +421,7 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
 
     for ats_name, _, b in board_specs:
         slug = b["slug"]
+        default_career = f"https://jobs.ashbyhq.com/{slug}" if ats_name == "Ashby" else f"https://boards.greenhouse.io/{slug}"
         curated_dir.append(
             {
                 "Company": b["organization"],
@@ -378,8 +433,9 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
                 "Industry": "AI / Tech Infrastructure",
                 "One-Liner": b.get("one_liner") or "",
                 "ATS Source": ats_name,
+                "OSS Repo": b.get("github_repo") or "",
                 "Website": b.get("website") or "",
-                "Career Link": f"https://jobs.ashbyhq.com/{slug}" if ats_name == "Ashby" else f"https://boards.greenhouse.io/{slug}",
+                "Career Link": b.get("career_url") or default_career,
                 "Source URL": b.get("website") or "",
             }
         )
@@ -408,7 +464,52 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
 
     funding_news = fetch_funding_rss(cfg.get("funding_rss") or [], fetch_text=fetch_text)
 
-    # Deduplicate jobs & directory cleanly
+    # Probe Day-0 Funding RSS companies against Ashby/Greenhouse if not already tracked
+    seen_names = {c["Company"].strip().lower() for c in [*curated_dir, *yc_dir]}
+    news_targets = []
+    for art in funding_news[:25]:
+        cname = art.get("company_hint", "")
+        if cname and cname.lower() not in seen_names:
+            slug = re.sub(r"[^a-z0-9]", "", cname.lower())
+            if len(slug) >= 3:
+                news_targets.append((cname, slug, art))
+
+    def _probe_news(item: tuple[str, str, dict[str, str]]):
+        cname, slug, art = item
+        meta = {
+            "slug": slug,
+            "organization": cname,
+            "vc_backers": art["source"],
+            "stage": "Freshly Funded (News)",
+            "batch": "Recent Round",
+            "team_size": 25,
+            "website": art["link"],
+        }
+        ats, curl, found = _probe_multi_ats(meta, fetch_json)
+        return cname, ats, curl, art, found
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for cname, ats, curl, art, found in pool.map(_probe_news, news_targets):
+            if found:
+                jobs.extend(found)
+                curated_dir.append(
+                    {
+                        "Company": cname,
+                        "Batch / Round": "Fresh Round (RSS)",
+                        "Stage": "Freshly Funded",
+                        "VC Backers": art["source"],
+                        "Team Size": "~25",
+                        "Size Tier": "Early Seed (11–30)",
+                        "Industry": art["region"],
+                        "One-Liner": art["title"][:140],
+                        "ATS Source": ats,
+                        "OSS Repo": "",
+                        "Website": art["link"],
+                        "Career Link": curl,
+                        "Source URL": art["link"],
+                    }
+                )
+
     seen_jobs: set[str] = set()
     dedup_jobs: list[dict[str, str]] = []
     for j in jobs:
@@ -417,7 +518,7 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
             continue
         seen_jobs.add(lk)
         dedup_jobs.append(j)
-    dedup_jobs.sort(key=lambda x: (1 if x["Role Track"] == "Founding Engineer" else 0, x["Posted Date"]), reverse=True)
+    dedup_jobs.sort(key=lambda x: (1 if is_effective_founding(x) else 0, x["Posted Date"]), reverse=True)
 
     seen_orgs: set[str] = set()
     merged_dir: list[dict[str, Any]] = []

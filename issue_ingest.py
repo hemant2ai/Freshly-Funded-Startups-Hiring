@@ -52,6 +52,7 @@ def ingest_startup_submission(body: str, *, csv_path: Path = STARTUPS_CSV) -> di
         "One-Liner": one_liner,
         "ATS Source": "Ashby" if "ashbyhq" in link else ("Greenhouse" if "greenhouse" in link else "Curated"),
         "Open Roles": "0",
+        "OSS Repo": "",
         "Website": link,
         "Career Link": link,
         "Source URL": link,
