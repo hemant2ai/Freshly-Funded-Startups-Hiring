@@ -1,0 +1,59 @@
+name: Suggest a Freshly-Funded Startup
+description: Add a Seed / Series A / YC startup with live hiring roles to the radar.
+title: "[Startup]: "
+labels: ["startup-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **READ BEFORE SUBMITTING:** This form is **ONLY** to submit a funded early-stage startup (`https://...` careers/ATS link).
+        > - **Applying or looking for a job yourself?** Do **NOT** open an issue—apply directly in the **[Live Startup Radar Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/)**.
+  - type: checkboxes
+    id: confirm_submission
+    attributes:
+      label: Submission Confirmation
+      options:
+        - label: I confirm I am submitting a verified startup career link (`https://...`), NOT a personal job request.
+          required: true
+  - type: input
+    id: company
+    attributes:
+      label: Startup Name
+      placeholder: "E2B / Firecrawl / Sarvam AI"
+    validations:
+      required: true
+  - type: input
+    id: round
+    attributes:
+      label: Batch / Funding Round
+      placeholder: "YC W26 / Seed ($5M) / Series A"
+    validations:
+      required: true
+  - type: input
+    id: vc
+    attributes:
+      label: VC / Accelerator Backers
+      placeholder: "Y Combinator / a16z / Sequoia / Accel / Peak XV"
+    validations:
+      required: true
+  - type: input
+    id: team
+    attributes:
+      label: Team Size (approx.)
+      placeholder: "12"
+    validations:
+      required: false
+  - type: input
+    id: oneliner
+    attributes:
+      label: One-Liner (What They Build)
+      placeholder: "Cloud sandboxes for autonomous AI agents"
+    validations:
+      required: false
+  - type: input
+    id: link
+    attributes:
+      label: Official Careers / ATS Link (https://...)
+      placeholder: "https://jobs.ashbyhq.com/yourstartup"
+    validations:
+      required: true

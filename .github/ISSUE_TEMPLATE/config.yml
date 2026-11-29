@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Looking for a Startup Role? (Open Live Web Portal)
+    url: https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/
+    about: Do NOT open an issue to request a job. Browse live Founding Engineer, Seed, and YC roles directly in the portal.
+  - name: Audit a Startup Equity Offer
+    url: https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/
+    about: Use our interactive Equity Red-Flag & Dilution Simulator tab directly in your browser.
