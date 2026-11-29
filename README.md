@@ -20,7 +20,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-11-29T13:43:35Z`
+- **Last Auto-Sync:** `2026-11-29T13:46:21Z`
 - **Tracked Fresh Startups Hiring:** `466` startups (**426** lean teams ≤30 people)
 - **Live Startup Openings:** `1352` active roles (**7** Founding Engineer • **679** with salary disclosed)
 - **Role Tracks:** Generalist / Ops (`687`), GTM & Growth (`319`), Systems & Infra (`167`), Product & Full-Stack (`106`), AI / ML & Agents (`66`)
@@ -90,8 +90,8 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **Harvey** | Customer Success Leader, Singapore | `Generalist / Ops` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/0078cf37-4076-47ac-acaa-37a83334b43c) |
 | **Harvey** | Head of Commercial & SMB, APAC | `Generalist / Ops` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/eaa58e64-f64e-4c80-850f-c0bb9972a90b) |
 | **Harvey** | Legal Engineer, Custom Solutions | `GTM & Growth` | Series B (Sequoia / OpenAI) | 95 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/harvey/acfe78ba-48f7-4668-b990-44c39f95a8c0) |
-| **Modal Labs** | Customer Engineer | `Generalist / Ops` | Series A/B (Redpoint / Amplify) | 45 | $150k–$200k | Onsite | [Apply](https://jobs.ashbyhq.com/modal/44b57790-528e-4f97-8613-03564316be8a) |
 | **E2B** | Business Analytics Engineer | `Generalist / Ops` | YC (Y Combinator / Angels) | 12 | $200k–$250k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/825c8398-7d2f-4614-85c9-1fdc6e86b06b) |
+| **Modal Labs** | Customer Engineer | `Generalist / Ops` | Series A/B (Redpoint / Amplify) | 45 | $150k–$200k | Onsite | [Apply](https://jobs.ashbyhq.com/modal/44b57790-528e-4f97-8613-03564316be8a) |
 
 *Showing 30 of 1352 live startup roles. Explore all roles, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
