@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-11-29T14:07:47Z",
+  "generated_at": "2026-11-29T23:29:38Z",
   "as_of_date": "2026-11-29",
   "total_startups": 466,
-  "total_jobs": 1743,
-  "founding_count": 134,
+  "total_jobs": 1741,
+  "founding_count": 133,
   "early_team_jobs": 397,
-  "oss_jobs_count": 549,
+  "oss_jobs_count": 548,
   "disclosed_comp_count": 884,
   "track_counts": {
     "Systems & Infra": 192,
-    "Founding Engineer": 38,
+    "Founding Engineer": 37,
     "AI / ML & Agents": 112,
     "Product & Full-Stack": 154,
+    "Generalist / Ops": 569,
     "GTM & Growth": 453,
     "Operations & People": 201,
-    "Generalist / Ops": 570,
     "Design & UX": 23
   },
   "size_tier_counts": {
     "True Founding (1–10)": 271,
     "Early Seed (11–30)": 126,
-    "Series A/B (31–100)": 1315,
+    "Series A/B (31–100)": 1313,
     "Seed / Early": 31
   },
   "link_health": {
-    "checked_at": "2026-11-29T14:07:47Z",
+    "checked_at": "2026-11-29T23:29:38Z",
     "total_urls": 71,
     "summary": {
       "ok": 71,
@@ -99,7 +99,7 @@
       "Website": "https://elevenlabs.io",
       "Career Link": "https://jobs.ashbyhq.com/elevenlabs",
       "Source URL": "https://elevenlabs.io",
-      "Open Roles": "109",
+      "Open Roles": "108",
       "link_status": "ok"
     },
     {
@@ -426,23 +426,6 @@
       "link_status": "ok"
     },
     {
-      "Company": "Pocket",
-      "Batch / Round": "Winter 2026",
-      "Stage": "Early",
-      "VC Backers": "Y Combinator",
-      "Team Size": "35",
-      "Size Tier": "Series A/B (31–100)",
-      "Industry": "Consumer",
-      "One-Liner": "Take Notes in the Real World",
-      "ATS Source": "Ashby (Auto-Discovered)",
-      "OSS Repo": "",
-      "Website": "https://heypocket.com/now",
-      "Career Link": "https://jobs.ashbyhq.com/pocket",
-      "Source URL": "https://www.ycombinator.com/companies/pocket",
-      "Open Roles": "14",
-      "link_status": "ok"
-    },
-    {
       "Company": "Relling",
       "Batch / Round": "Summer 2025",
       "Stage": "Early",
@@ -456,6 +439,23 @@
       "Website": "https://relling.co",
       "Career Link": "https://jobs.ashbyhq.com/relling",
       "Source URL": "https://www.ycombinator.com/companies/relling",
+      "Open Roles": "13",
+      "link_status": "ok"
+    },
+    {
+      "Company": "Pocket",
+      "Batch / Round": "Winter 2026",
+      "Stage": "Early",
+      "VC Backers": "Y Combinator",
+      "Team Size": "35",
+      "Size Tier": "Series A/B (31–100)",
+      "Industry": "Consumer",
+      "One-Liner": "Take Notes in the Real World",
+      "ATS Source": "Ashby (Auto-Discovered)",
+      "OSS Repo": "",
+      "Website": "https://heypocket.com/now",
+      "Career Link": "https://jobs.ashbyhq.com/pocket",
+      "Source URL": "https://www.ycombinator.com/companies/pocket",
       "Open Roles": "13",
       "link_status": "ok"
     },
@@ -8589,27 +8589,6 @@
       "is_founding_builder": true
     },
     {
-      "Company": "Pocket",
-      "Role/Title": "Founding Content Creator",
-      "Role Track": "Founding Engineer",
-      "Stage": "Early",
-      "Batch / Round": "Winter 2026",
-      "VC Backers": "Y Combinator",
-      "Team Size": "35",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Exact Founding Title",
-      "Salary / Equity": "$120k–$160k",
-      "OSS Repo": "",
-      "Location": "San Francisco",
-      "Work Mode": "Onsite",
-      "Geo Scope": "Startup Hub / Onsite",
-      "Posted Date": "2026-10-20",
-      "Application Link": "https://jobs.ashbyhq.com/pocket/363e7a15-cbac-4388-95bf-2b96e6134b12",
-      "Source": "Ashby",
-      "salary_min_k": 120,
-      "is_founding_builder": true
-    },
-    {
       "Company": "idler",
       "Role/Title": "Offensive Security RL Researcher",
       "Role Track": "Systems & Infra",
@@ -10771,6 +10750,27 @@
       "Source": "Lever",
       "salary_min_k": 0,
       "is_founding_builder": true
+    },
+    {
+      "Company": "Nox Metals",
+      "Role/Title": "Production Supervisor - Weekend Second Shift",
+      "Role Track": "Generalist / Ops",
+      "Stage": "Growth",
+      "Batch / Round": "Summer 2025",
+      "VC Backers": "Y Combinator",
+      "Team Size": "73",
+      "Size Tier": "Series A/B (31–100)",
+      "Founding Signal": "Series A/B (31–100)",
+      "Salary / Equity": "$70k–$85k + Equity",
+      "OSS Repo": "",
+      "Location": "Detroit",
+      "Work Mode": "Onsite",
+      "Geo Scope": "Startup Hub / Onsite",
+      "Posted Date": "2026-11-29",
+      "Application Link": "https://jobs.ashbyhq.com/nox-metals/605463ff-9c88-47ba-9744-e706dfb1832e",
+      "Source": "Ashby",
+      "salary_min_k": 70,
+      "is_founding_builder": false
     },
     {
       "Company": "AgentMail",
@@ -18691,7 +18691,7 @@
     },
     {
       "Company": "PostHog",
-      "Role/Title": "Strategic Finance Analyst",
+      "Role/Title": "Strategic Finance",
       "Role Track": "Operations & People",
       "Stage": "Series B",
       "Batch / Round": "YC W20",
@@ -25389,27 +25389,6 @@
       "is_founding_builder": false
     },
     {
-      "Company": "ElevenLabs",
-      "Role/Title": "Revenue Accountant",
-      "Role Track": "Generalist / Ops",
-      "Stage": "Series B+",
-      "Batch / Round": "Series B",
-      "VC Backers": "a16z / Sequoia",
-      "Team Size": "95",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Series A/B (31–100)",
-      "Salary / Equity": "",
-      "OSS Repo": "https://github.com/elevenlabs/elevenlabs-python",
-      "Location": "New York",
-      "Work Mode": "Remote",
-      "Geo Scope": "US / Americas",
-      "Posted Date": "2026-11-01",
-      "Application Link": "https://jobs.ashbyhq.com/ElevenLabs/9d731858-01bf-4d42-89e5-5912ae94cf55",
-      "Source": "Ashby",
-      "salary_min_k": 0,
-      "is_founding_builder": false
-    },
-    {
       "Company": "Supabase",
       "Role/Title": "Account Executive (German-Speaking)",
       "Role Track": "GTM & Growth",
@@ -26331,27 +26310,6 @@
       "Application Link": "https://jobs.ashbyhq.com/veritus/0d13a486-8748-4a24-b888-b5440c51e833",
       "Source": "Ashby",
       "salary_min_k": 75,
-      "is_founding_builder": false
-    },
-    {
-      "Company": "Nox Metals",
-      "Role/Title": "VP of Operations",
-      "Role Track": "Generalist / Ops",
-      "Stage": "Growth",
-      "Batch / Round": "Summer 2025",
-      "VC Backers": "Y Combinator",
-      "Team Size": "73",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Series A/B (31–100)",
-      "Salary / Equity": "",
-      "OSS Repo": "",
-      "Location": "Los Angeles",
-      "Work Mode": "Onsite",
-      "Geo Scope": "Startup Hub / Onsite",
-      "Posted Date": "2026-10-29",
-      "Application Link": "https://jobs.ashbyhq.com/nox-metals/e74ee07a-e43c-4260-9ff5-f86a1f64cd40",
-      "Source": "Ashby",
-      "salary_min_k": 0,
       "is_founding_builder": false
     },
     {
@@ -45064,86 +45022,6 @@
       "title": "PolyAI’s ex-machine learning chief raises $20m for new robotics startup",
       "link": "https://sifted.eu/articles/polyais-ex-machine-learning-chief-raises-20m-for-new-robotics-startup/",
       "published": "Wed, 25 Nov 2026 15:00"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "Zurich-based nextesy",
-      "amount_label": "€9.48M",
-      "round_stage": "",
-      "title": "Zurich-based nextesy raises €9.48 million to put business administration on autopilot with AI agents",
-      "link": "https://www.eu-startups.com/2026/11/zurich-based-nextesy-raises-e9-48-million-to-put-business-administration-on-autopilot-with-ai-agents/",
-      "published": "Fri, 27 Nov 2026 12:37"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "Profitable French startup Korben",
-      "amount_label": "€10.2M",
-      "round_stage": "",
-      "title": "Profitable French startup Korben raises €10.2 million to give Europe control over its robots’ brains",
-      "link": "https://www.eu-startups.com/2026/11/profitable-french-startup-korben-raises-e10-2-million-to-give-europe-control-over-its-robots-brains/",
-      "published": "Fri, 27 Nov 2026 10:18"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "Dutch startup SPCTR",
-      "amount_label": "€2.8M",
-      "round_stage": "",
-      "title": "Dutch startup SPCTR raises €2.8 million to bring real-time tumour margin assessment to cancer surgery",
-      "link": "https://www.eu-startups.com/2026/11/dutch-startup-spctr-raises-e2-8-million-to-bring-real-time-tumour-margin-assessment-to-cancer-surgery/",
-      "published": "Fri, 27 Nov 2026 08:31"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "",
-      "amount_label": "€1.1M",
-      "round_stage": "",
-      "title": "Lisbon’s Lampsy Health raises €1.1 million for its AI bedside lamp that detects epileptic seizures during sleep",
-      "link": "https://www.eu-startups.com/2026/11/lisbons-lampsy-health-raises-e1-1-million-for-its-ai-powered-bedside-lamp-that-detects-epileptic-seizures-during-sleep/",
-      "published": "Fri, 27 Nov 2026 07:24"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "Swiss startup Synature",
-      "amount_label": "€5.48M",
-      "round_stage": "",
-      "title": "Swiss startup Synature secures €5.48 million to turn animal sounds into actionable biodiversity data using AI",
-      "link": "https://www.eu-startups.com/2026/11/swiss-startup-synature-secures-e5-48-million-to-turn-animal-sounds-into-actionable-biodiversity-data-using-ai/",
-      "published": "Thu, 26 Nov 2026 09:21"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "Warsaw-based WaterSense",
-      "amount_label": "€5.75M",
-      "round_stage": "",
-      "title": "Warsaw-based WaterSense secures €5.75 million to make sense of Europe’s water using AI and satellite data",
-      "link": "https://www.eu-startups.com/2026/11/warsaw-based-watersense-secures-e5-75-million-to-build-and-scale-water-intelligence-infrastructure-across-europe/",
-      "published": "Thu, 26 Nov 2026 08:32"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "ARK Capture Solutions",
-      "amount_label": "€5.4M",
-      "round_stage": "",
-      "title": "ARK Capture Solutions raises over €5.4 million to scale all-electric CO2 capture from industrial flue gases",
-      "link": "https://www.eu-startups.com/2026/11/ark-capture-solutions-raises-over-e5-4-million-to-scale-all-electric-co2-capture-from-industrial-flue-gases/",
-      "published": "Thu, 26 Nov 2026 06:00"
-    },
-    {
-      "source": "EU-Startups",
-      "region": "Europe",
-      "company_hint": "Salvia BioElectronics",
-      "amount_label": "€25M",
-      "round_stage": "",
-      "title": "Salvia BioElectronics secures €25 million from EIB to tackle resistant migraine with ultra-thin implants",
-      "link": "https://www.eu-startups.com/2026/11/eindhovens-salvia-bioelectronics-secures-e25-million-from-eib-to-tackle-resistant-migraine-with-ultra-thin-implants/",
-      "published": "Wed, 25 Nov 2026 11:55"
     }
   ]
 }
