@@ -27,8 +27,8 @@
     "hiring_url": "https://yc-oss.github.io/api/companies/hiring.json",
     "batches_include": ["2025", "2026", "2027"],
     "max_team_size": 80,
-    "probe_ats_limit": 240,
-    "probe_team_size_cap": 60
+    "probe_ats_limit": 350,
+    "probe_team_size_cap": 75
   },
   "hn_hiring": {
     "enabled": true,
@@ -38,6 +38,7 @@
   },
   "funding_rss": [
     { "name": "TechCrunch Venture", "url": "https://techcrunch.com/category/venture/feed/", "region": "Global / US" },
+    { "name": "TechFundingNews", "url": "https://techfundingnews.com/feed/", "region": "UK / Europe / US" },
     { "name": "Inc42 India", "url": "https://inc42.com/feed/", "region": "India" },
     { "name": "Sifted EU", "url": "https://sifted.eu/feed", "region": "Europe" },
     { "name": "EU-Startups", "url": "https://www.eu-startups.com/feed/", "region": "Europe" }

@@ -19,10 +19,17 @@ class TestStartupRadar(unittest.TestCase):
         self.assertEqual(sync_startups.classify_role_track("Founding Engineer (0 to 1)"), "Founding Engineer")
         self.assertEqual(sync_startups.classify_role_track("Applied AI / LLM Agent Engineer"), "AI / ML & Agents")
         self.assertEqual(sync_startups.classify_role_track("Distributed Systems Rust Engineer"), "Systems & Infra")
+        self.assertEqual(sync_startups.classify_role_track("Founding Recruiter"), "Operations & People")
+        self.assertEqual(sync_startups.classify_role_track("Founding Business Operations"), "Operations & People")
+        self.assertEqual(sync_startups.classify_role_track("Platform Partnerships Lead"), "GTM & Growth")
+        self.assertEqual(sync_startups.classify_role_track("Brand Designer"), "Design & UX")
 
         self.assertTrue(sync_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "8"}))
         self.assertFalse(sync_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "50"}))
+        self.assertFalse(sync_startups.is_effective_founding({"Role Track": "Operations & People", "Team Size": "5"}))
+        self.assertFalse(sync_startups.is_effective_founding({"Role Track": "GTM & Growth", "Team Size": "5"}))
         self.assertEqual(sync_startups.extract_funding_company_hint("OrbitDB raises $8M Seed led by Accel"), "OrbitDB")
+        self.assertEqual(sync_startups.extract_funding_amount_stage("OrbitDB raises $12.5M Series A led by Sequoia"), ("$12.5M", "Series A"))
 
         self.assertEqual(sync_startups.extract_comp("Base salary $180,000 - $230,000 plus meaningful equity."), "$180k–$230k + Equity")
         self.assertEqual(sync_startups.extract_comp("We offer a $2,000 home office stipend."), "")
@@ -31,6 +38,9 @@ class TestStartupRadar(unittest.TestCase):
         mode, geo = sync_startups.infer_work_mode_geo("Anywhere", "", is_remote=True)
         self.assertEqual(mode, "Remote")
         self.assertEqual(geo, "Worldwide / Anywhere")
+        mode_us, geo_us = sync_startups.infer_work_mode_geo("Remote (US)", "Must be eligible to work in the United States.")
+        self.assertEqual(mode_us, "Remote")
+        self.assertEqual(geo_us, "US Work Auth Only")
 
     def test_mocked_sync_filter_rss_links_and_ingest(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

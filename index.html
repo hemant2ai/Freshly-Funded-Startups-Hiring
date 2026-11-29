@@ -194,6 +194,7 @@
         <option value="">Any Geo Scope</option>
         <option value="Worldwide / Anywhere">Worldwide / Anywhere</option>
         <option value="US Work Auth Only">US Work Auth Only</option>
+        <option value="US / Americas">US / Americas Remote</option>
         <option value="India / APAC">India / APAC</option>
         <option value="EMEA / Europe">EMEA / Europe</option>
       </select>
@@ -672,6 +673,8 @@ fetch("data/startups_hub.json")
     document.getElementById("news-list").innerHTML = (d.funding_news || []).map(n => `
       <div style="padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:10px;margin-bottom:8px">
         <span class="pill p-amber">${esc(n.source)} • ${esc(n.region)}</span>
+        ${n.amount_label ? `<span class="pill p-green">${esc(n.amount_label)}</span>` : ""}
+        ${n.round_stage ? `<span class="pill p-found">${esc(n.round_stage)}</span>` : ""}
         <div style="margin-top:5px"><a href="${esc(n.link)}" target="_blank" style="color:var(--text);font-weight:600;text-decoration:none">${esc(n.title)} ↗</a></div>
         <span class="small-sub">${esc(n.published)}</span>
       </div>`).join("") || `<p class="small-sub">No recent funding headlines cached.</p>`;

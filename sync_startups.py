@@ -1,4 +1,4 @@
-"""Live data pipeline: YC OSS multi-ATS discovery, Seed/Series A boards, HN Hiring & VC RSS."""
+"""Live data pipeline: YC OSS multi-ATS discovery (Ashby/Greenhouse/Lever/Workable), HN Hiring & VC RSS."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -22,6 +22,8 @@ _SAL_RE = re.compile(
 )
 _FUNDING_RE = re.compile(r"\b(raises?|raised|secures?|secured|closes?|seed|series\s+[abc]|funding|\$\d+(?:\.\d+)?[mb])\b", re.I)
 _COMPANY_HEADLINE_RE = re.compile(r"^([A-Z][A-Za-z0-9.\- ]{1,32}?)\s+(?:raises?|secures?|closes?|lands?|nabs?)\b")
+_AMOUNT_RE = re.compile(r"([$€£]\s*\d+(?:\.\d+)?\s*(?:M|Mn|million|B|Bn|billion|k))\b", re.I)
+_STAGE_RE = re.compile(r"\b(Pre-Seed|Seed|Series\s+[A-E])\b", re.I)
 
 _ENG_TRACKS = {"Founding Engineer", "AI / ML & Agents", "Systems & Infra", "Product & Full-Stack"}
 
@@ -54,22 +56,39 @@ def classify_size_tier(team_size: int | None) -> str:
 
 
 def classify_role_track(title: str) -> str:
+    """Categorize roles accurately so non-engineering Founding titles stay in Ops/GTM."""
     t = (title or "").lower()
+    if any(
+        k in t
+        for k in (
+            "recruiter", "recruiting", "talent", "people ", "human resources", "business operations",
+            "chief of staff", "finance", "controller", "accounting", "legal", "counsel", "office manager", "executive assistant",
+        )
+    ):
+        return "Operations & People"
+    if any(
+        k in t
+        for k in (
+            "partnership", "gtm", "growth", "sales", "account executive", "bdr", "sdr",
+            "customer success", "solutions", "marketing", "devrel", "developer advocate", "community",
+        )
+    ):
+        return "GTM & Growth"
+    if any(k in t for k in ("brand designer", "visual designer", "graphic designer", "ui/ux", "ux designer", "product designer")):
+        return "Design & UX"
     if any(k in t for k in ("founding", "0 to 1", "0-to-1", "employee #1", "first engineer")):
         return "Founding Engineer"
     if any(k in t for k in ("ai ", "ai/", "ml", "machine learning", "llm", "agent", "research scientist", "inference", "applied scientist", "forward deployed")):
         return "AI / ML & Agents"
     if any(k in t for k in ("systems", "distributed", "rust", "kernel", "infra", "platform", "sre", "devops", "security", "backend", "member of technical staff")):
         return "Systems & Infra"
-    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "designer", "design engineer", "product manager", "software engineer", "ios", "android")):
+    if any(k in t for k in ("full stack", "fullstack", "frontend", "product engineer", "design engineer", "product manager", "software engineer", "ios", "android")):
         return "Product & Full-Stack"
-    if any(k in t for k in ("gtm", "growth", "sales", "account executive", "marketing", "solutions", "devrel", "developer advocate")):
-        return "GTM & Growth"
     return "Generalist / Ops"
 
 
 def is_effective_founding(row: dict[str, Any]) -> bool:
-    """True if explicit Founding Engineer title OR an engineering role at a lean team <= 15."""
+    """True only for explicit Founding Engineer titles OR pure engineering roles at lean teams <= 15."""
     if row.get("Role Track") == "Founding Engineer":
         return True
     ts_raw = str(row.get("Team Size") or "")
@@ -143,22 +162,42 @@ def infer_work_mode_geo(location: str, description: str = "", *, is_remote: bool
     else:
         mode = "Onsite"
 
-    if any(k in loc_low for k in ("us only", "united states only")) or any(
-        k in desc_low for k in ("authorized to work in the united states", "us work authorization", "u.s. work authorization")
-    ):
+    us_auth_phrases = (
+        "authorized to work in the united states",
+        "authorized to work in the u.s",
+        "us work authorization",
+        "u.s. work authorization",
+        "eligible to work in the us",
+        "eligible to work in the united states",
+        "must reside in the u.s",
+        "must be located in the united states",
+        "united states only",
+        "without visa sponsorship",
+    )
+    is_us_loc = bool(
+        re.search(r"\b(us only|united states only|usa only|remote\s*[-–/]\s*us|remote\s*\(us\)|us remote)\b", loc_low)
+        or re.search(r"(,\s*us\b|united states|\busa\b)", loc_low)
+        or re.search(r",\s*(ca|ny|tx|wa|ma|il|co|ga|va|nc|fl)\b", loc_low)
+    )
+    if any(p in desc_low for p in us_auth_phrases) or (mode == "Remote" and is_us_loc and "anywhere" not in loc_low):
         geo = "US Work Auth Only"
-    elif mode == "Remote" and any(k in loc_low for k in ("anywhere", "worldwide", "global", "remote")) and not re.search(r"\b(san francisco|new york|london|bengaluru|us|uk)\b", loc_low):
+    elif mode == "Remote" and any(k in loc_low for k in ("anywhere", "worldwide", "global", "distributed", "remote")) and not is_us_loc and not re.search(r"\b(san francisco|new york|london|bengaluru|uk)\b", loc_low):
         geo = "Worldwide / Anywhere"
     elif any(k in loc_low for k in ("india", "bengaluru", "bangalore", "mumbai", "delhi")):
         geo = "India / APAC"
     elif any(k in loc_low for k in ("london", "uk", "europe", "berlin", "paris", "emea")):
         geo = "EMEA / Europe"
+    elif is_us_loc or any(k in loc_low for k in ("canada", "toronto", "san francisco", "new york", "seattle", "austin", "boston")):
+        geo = "US / Americas" if mode == "Remote" else "Startup Hub / Onsite"
     else:
-        geo = "Startup Hub / Onsite" if mode != "Remote" else "Americas / Regional"
+        geo = "Startup Hub / Onsite" if mode != "Remote" else "Worldwide / Anywhere"
     return mode, geo
 
 
 def _parse_date(val: Any) -> str:
+    if isinstance(val, (int, float)):
+        ts = float(val) / 1000.0 if val > 1e11 else float(val)
+        return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
     if isinstance(val, str):
         m = re.match(r"(\d{4}-\d{2}-\d{2})", val.strip())
         if m:
@@ -232,18 +271,50 @@ def fetch_greenhouse_startup(board: dict[str, Any], fetch_json: Any = _fetch_jso
     return out
 
 
+def fetch_lever_startup(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    slug = board["slug"]
+    data = fetch_json(f"https://api.lever.co/v0/postings/{slug}?mode=json")
+    out: list[dict[str, str]] = []
+    for job in (data if isinstance(data, list) else []):
+        if not isinstance(job, dict):
+            continue
+        title = html.unescape(str(job.get("text") or "")).strip()
+        link = str(job.get("hostedUrl") or job.get("applyUrl") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc = html.unescape(str((job.get("categories") or {}).get("location") or ""))
+        desc = str(job.get("descriptionPlain") or job.get("description") or "")
+        comp = extract_comp(desc)
+        mode, geo = infer_work_mode_geo(loc, desc, workplace_type=str(job.get("workplaceType") or ""))
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("createdAt")), "Lever", comp, mode, geo))
+    return out
+
+
+def fetch_workable_startup(board: dict[str, Any], fetch_json: Any = _fetch_json) -> list[dict[str, str]]:
+    slug = board["slug"]
+    data = fetch_json(f"https://apply.workable.com/api/v1/widget/accounts/{slug}")
+    out: list[dict[str, str]] = []
+    for job in (data.get("jobs", []) if isinstance(data, dict) else []):
+        title = html.unescape(str(job.get("title") or "")).strip()
+        link = str(job.get("url") or job.get("shortlink") or "").strip()
+        if not title or not link.startswith(("http://", "https://")):
+            continue
+        loc = ", ".join(p for p in (str(job.get("city") or ""), str(job.get("country") or "")) if p) or "Remote"
+        mode, geo = infer_work_mode_geo(loc, "", is_remote=bool(job.get("telecommuting")))
+        out.append(_job_row(board, title, loc, link, _parse_date(job.get("published_on")), "Workable", "", mode, geo))
+    return out
+
+
 def _domain_stem(website: str) -> str:
     try:
         host = urllib.parse.urlparse(website).netloc.lower().lstrip("www.")
-        stem = host.split(".")[0]
-        return re.sub(r"[^a-z0-9-]", "", stem)
+        return re.sub(r"[^a-z0-9-]", "", host.split(".")[0])
     except Exception:
         return ""
 
 
 def _probe_multi_ats(meta: dict[str, Any], fetch_json: Any) -> tuple[str, str, list[dict[str, str]]]:
-    """Probe Ashby (slug + domain stem) then Greenhouse for a startup."""
-    slugs = []
+    slugs: list[str] = []
     if meta.get("slug"):
         slugs.append(str(meta["slug"]))
     stem = _domain_stem(str(meta.get("website") or ""))
@@ -251,20 +322,28 @@ def _probe_multi_ats(meta: dict[str, Any], fetch_json: Any) -> tuple[str, str, l
         slugs.append(stem)
 
     for cand in slugs:
-        try:
-            jobs = fetch_ashby_startup({**meta, "slug": cand}, fetch_json=fetch_json)
-            if jobs:
-                return "Ashby (Auto-Discovered)", f"https://jobs.ashbyhq.com/{cand}", jobs
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
-            pass
+        for ats_name, fn, base_url in (
+            ("Ashby (Auto-Discovered)", fetch_ashby_startup, f"https://jobs.ashbyhq.com/{cand}"),
+            ("Greenhouse (Auto-Discovered)", fetch_greenhouse_startup, f"https://boards.greenhouse.io/{cand}"),
+        ):
+            try:
+                jobs = fn({**meta, "slug": cand}, fetch_json=fetch_json)
+                if jobs:
+                    return ats_name, base_url, jobs
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
+                pass
 
     for cand in slugs[:1]:
-        try:
-            jobs = fetch_greenhouse_startup({**meta, "slug": cand}, fetch_json=fetch_json)
-            if jobs:
-                return "Greenhouse (Auto-Discovered)", f"https://boards.greenhouse.io/{cand}", jobs
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
-            pass
+        for ats_name, fn, base_url in (
+            ("Lever (Auto-Discovered)", fetch_lever_startup, f"https://jobs.lever.co/{cand}"),
+            ("Workable (Auto-Discovered)", fetch_workable_startup, f"https://apply.workable.com/{cand}"),
+        ):
+            try:
+                jobs = fn({**meta, "slug": cand}, fetch_json=fetch_json)
+                if jobs:
+                    return ats_name, base_url, jobs
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError):
+                pass
     return "", "", []
 
 
@@ -283,8 +362,8 @@ def fetch_yc_oss_startups(cfg: dict[str, Any], fetch_json: Any = _fetch_json) ->
             selected.append(c)
 
     selected.sort(key=lambda c: (int(c.get("launched_at") or 0), -int(c.get("team_size") or 999)), reverse=True)
-    probe_cap = int(cfg.get("probe_ats_limit", cfg.get("probe_ashby_limit", 240)))
-    team_cap = int(cfg.get("probe_team_size_cap", 60))
+    probe_cap = int(cfg.get("probe_ats_limit", cfg.get("probe_ashby_limit", 350)))
+    team_cap = int(cfg.get("probe_team_size_cap", 75))
     probe_targets = [c for c in selected if int(c.get("team_size") or 0) <= team_cap][:probe_cap]
 
     jobs: list[dict[str, str]] = []
@@ -305,7 +384,7 @@ def fetch_yc_oss_startups(cfg: dict[str, Any], fetch_json: Any = _fetch_json) ->
         ats, curl, found = _probe_multi_ats(meta, fetch_json)
         return slug, ats, curl, found
 
-    with ThreadPoolExecutor(max_workers=18) as pool:
+    with ThreadPoolExecutor(max_workers=22) as pool:
         for slug, ats, curl, found in pool.map(_run_probe, probe_targets):
             if found:
                 discovered[slug] = (ats, curl)
@@ -380,6 +459,14 @@ def extract_funding_company_hint(title: str) -> str:
     return m.group(1).strip() if m else ""
 
 
+def extract_funding_amount_stage(title: str) -> tuple[str, str]:
+    amt_m = _AMOUNT_RE.search(title or "")
+    stg_m = _STAGE_RE.search(title or "")
+    amt = re.sub(r"\s+", "", amt_m.group(1)).replace("million", "M").replace("billion", "B") if amt_m else ""
+    stg = stg_m.group(1).title() if stg_m else ""
+    return amt, stg
+
+
 def fetch_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetch_text) -> list[dict[str, str]]:
     articles: list[dict[str, str]] = []
     for feed in feeds:
@@ -394,17 +481,20 @@ def fetch_funding_rss(feeds: list[dict[str, str]], fetch_text: Any = _fetch_text
             pub = (item.findtext("pubDate") or "").strip()
             if not title or not link.startswith(("http://", "https://")) or not _FUNDING_RE.search(title):
                 continue
+            amt, stg = extract_funding_amount_stage(title)
             articles.append(
                 {
                     "source": feed["name"],
                     "region": feed["region"],
                     "company_hint": extract_funding_company_hint(title),
+                    "amount_label": amt,
+                    "round_stage": stg,
                     "title": title,
                     "link": link,
                     "published": pub[:22],
                 }
             )
-    return articles[:50]
+    return articles[:60]
 
 
 def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_text: Any = _fetch_text) -> dict[str, Any]:
@@ -414,14 +504,21 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
     warnings: list[str] = []
 
     board_specs: list[tuple[str, Any, dict[str, Any]]] = []
-    for b in cfg.get("ashby_boards", []):
-        board_specs.append(("Ashby", fetch_ashby_startup, b))
-    for b in cfg.get("greenhouse_boards", []):
-        board_specs.append(("Greenhouse", fetch_greenhouse_startup, b))
+    for key, label, fn in (
+        ("ashby_boards", "Ashby", fetch_ashby_startup),
+        ("greenhouse_boards", "Greenhouse", fetch_greenhouse_startup),
+        ("lever_boards", "Lever", fetch_lever_startup),
+    ):
+        for b in cfg.get(key, []):
+            board_specs.append((label, fn, b))
 
     for ats_name, _, b in board_specs:
         slug = b["slug"]
-        default_career = f"https://jobs.ashbyhq.com/{slug}" if ats_name == "Ashby" else f"https://boards.greenhouse.io/{slug}"
+        default_career = (
+            f"https://jobs.ashbyhq.com/{slug}"
+            if ats_name == "Ashby"
+            else (f"https://boards.greenhouse.io/{slug}" if ats_name == "Greenhouse" else f"https://jobs.lever.co/{slug}")
+        )
         curated_dir.append(
             {
                 "Company": b["organization"],
@@ -440,10 +537,9 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
             }
         )
 
-    with ThreadPoolExecutor(max_workers=10) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         futs = {pool.submit(fn, b, fetch_json=fetch_json): f"{ats}:{b['slug']}" for ats, fn, b in board_specs}
-        for fut in as_completed(futs):
-            tag = futs[fut]
+        for fut, tag in futs.items():
             try:
                 jobs.extend(fut.result())
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ValueError, OSError) as exc:
@@ -464,10 +560,9 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
 
     funding_news = fetch_funding_rss(cfg.get("funding_rss") or [], fetch_text=fetch_text)
 
-    # Probe Day-0 Funding RSS companies against Ashby/Greenhouse if not already tracked
     seen_names = {c["Company"].strip().lower() for c in [*curated_dir, *yc_dir]}
     news_targets = []
-    for art in funding_news[:25]:
+    for art in funding_news[:30]:
         cname = art.get("company_hint", "")
         if cname and cname.lower() not in seen_names:
             slug = re.sub(r"[^a-z0-9]", "", cname.lower())
@@ -476,27 +571,28 @@ def sync_all_startups(sources_path: Path, fetch_json: Any = _fetch_json, fetch_t
 
     def _probe_news(item: tuple[str, str, dict[str, str]]):
         cname, slug, art = item
+        round_label = " ".join(p for p in (art.get("amount_label", ""), art.get("round_stage", "")) if p).strip() or "Fresh Round"
         meta = {
             "slug": slug,
             "organization": cname,
             "vc_backers": art["source"],
-            "stage": "Freshly Funded (News)",
-            "batch": "Recent Round",
+            "stage": art.get("round_stage") or "Freshly Funded",
+            "batch": round_label,
             "team_size": 25,
             "website": art["link"],
         }
         ats, curl, found = _probe_multi_ats(meta, fetch_json)
-        return cname, ats, curl, art, found
+        return cname, round_label, ats, curl, art, found
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        for cname, ats, curl, art, found in pool.map(_probe_news, news_targets):
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        for cname, round_label, ats, curl, art, found in pool.map(_probe_news, news_targets):
             if found:
                 jobs.extend(found)
                 curated_dir.append(
                     {
                         "Company": cname,
-                        "Batch / Round": "Fresh Round (RSS)",
-                        "Stage": "Freshly Funded",
+                        "Batch / Round": round_label,
+                        "Stage": art.get("round_stage") or "Freshly Funded",
                         "VC Backers": art["source"],
                         "Team Size": "~25",
                         "Size Tier": "Early Seed (11–30)",
