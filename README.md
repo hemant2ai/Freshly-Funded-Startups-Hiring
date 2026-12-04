@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-04T09:23:46Z`
-- **Tracked Fresh Startups Hiring:** `470` startups (**429** lean teams ≤30 people)
-- **Live Startup Openings:** `1685` active roles (**142** Effective Founding / Team ≤15 Eng • **816** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`529`), GTM & Growth (`420`), Operations & People (`205`), Systems & Infra (`200`), Product & Full-Stack (`147`)
-- **Team Size Tiers:** Series A/B (31–100) (`1212`), True Founding (1–10) (`284`), Early Seed (11–30) (`158`), Seed / Early (`31`)
+- **Last Auto-Sync:** `2026-12-04T20:04:18Z`
+- **Tracked Fresh Startups Hiring:** `468` startups (**428** lean teams ≤30 people)
+- **Live Startup Openings:** `1654` active roles (**145** Effective Founding / Team ≤15 Eng • **811** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`535`), GTM & Growth (`407`), Operations & People (`203`), Systems & Infra (`200`), Product & Full-Stack (`144`)
+- **Team Size Tiers:** Series A/B (31–100) (`1204`), True Founding (1–10) (`290`), Early Seed (11–30) (`128`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -85,6 +85,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **Frontier Computing** | Founding Senior/Staff Full Stack Software Engineer | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | $160k–$260k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/frontier/b91fd540-28cc-4f91-9d66-a09e6f8edd72) |
 | **Frontier Computing** | Founding Sr./Staff AI/ML Engineer | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | $180k–$300k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/frontier/9428ff55-3ef2-46da-a43c-32686dc26da8) |
 | **Render** | Software Engineer, Cloud Infrastructure | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $230k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/a22230e6-803d-4e2e-82f8-ff5f500cdc3d) |
+| **Cosmic Robotics** | Robotics Software Engineer - Core/System | `Early Builder (Team 8)` | Summer 2026 (Y Combinator) | 8 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/cosmic-robotics/f3fd6f58-3ded-4858-b881-c16f0b14ab60) |
 | **Render** | Software Engineer, Platform Security (All Levels) | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $170k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/566c3a20-bfc3-4ba0-a6f4-d378e05a5525) |
 | **Parameter** | Member of Technical Staff, Engineering | `Early Builder (Team 14)` | Winter 2026 (Y Combinator) | 14 | $200k–$300k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/parameter/571cfba3-938d-42fa-815e-8743b5dfa2c6) |
 | **Render** | Software Engineer, Application Security (all levels) | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $170k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/9c7e862a-c9fe-48a8-aaf8-26f8e25c66f5) |
@@ -97,9 +98,8 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **Firecrawl (Mendable)** | Founding Security Engineer | `Exact Founding Title` | YC (Y Combinator / Nexus) | 15 | $241k–$266k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/firecrawl/08461a33-1f61-4418-8f7c-fcafbb62e834) |
 | **Limrun** | Founding Designer | `Exact Founding Title` | Spring 2026 (Y Combinator) | 1 | Seed Equity | Remote | [Apply](https://limrun.com/careers?gh_jid=4508199009) |
 | **Brumby** | Machine Learning Engineer | `Early Builder (Team 3)` | Winter 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/Brumby/2ba9af39-7de2-46b4-a6cc-25d06d1506a1) |
-| **Reacher** | Product Manager | `Early Builder (Team 10)` | Summer 2025 (Y Combinator) | 10 | Seed Equity | Remote | [Apply](https://jobs.ashbyhq.com/reacher/eed17ee2-5827-45a6-9914-8b7ccf34ed21) |
 
-*Showing 30 of 1685 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1654 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 
