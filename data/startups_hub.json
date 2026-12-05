@@ -1,33 +1,33 @@
 {
-  "generated_at": "2026-12-05T14:52:43Z",
+  "generated_at": "2026-12-05T23:37:03Z",
   "as_of_date": "2026-12-05",
   "total_startups": 469,
   "total_jobs": 1654,
-  "founding_count": 145,
-  "early_team_jobs": 419,
+  "founding_count": 146,
+  "early_team_jobs": 420,
   "oss_jobs_count": 535,
-  "disclosed_comp_count": 811,
+  "disclosed_comp_count": 812,
   "track_counts": {
+    "Founding Engineer": 43,
     "Systems & Infra": 200,
     "Product & Full-Stack": 144,
     "AI / ML & Agents": 99,
-    "Founding Engineer": 42,
     "GTM & Growth": 409,
     "Design & UX": 24,
     "Generalist / Ops": 534,
-    "Operations & People": 202
+    "Operations & People": 201
   },
   "size_tier_counts": {
+    "True Founding (1–10)": 292,
     "Early Seed (11–30)": 128,
-    "True Founding (1–10)": 291,
-    "Series A/B (31–100)": 1203,
+    "Series A/B (31–100)": 1202,
     "Seed / Early": 32
   },
   "link_health": {
-    "checked_at": "2026-12-05T14:52:43Z",
-    "total_urls": 75,
+    "checked_at": "2026-12-05T23:37:03Z",
+    "total_urls": 76,
     "summary": {
-      "ok": 75,
+      "ok": 76,
       "protected": 0,
       "broken": 0,
       "unreachable": 0
@@ -48,7 +48,7 @@
       "Website": "https://harvey.ai",
       "Career Link": "https://jobs.ashbyhq.com/harvey",
       "Source URL": "https://harvey.ai",
-      "Open Roles": "367",
+      "Open Roles": "366",
       "link_status": "ok"
     },
     {
@@ -1289,6 +1289,23 @@
       "Website": "https://autumn.ai",
       "Career Link": "https://jobs.ashbyhq.com/autumn",
       "Source URL": "https://www.ycombinator.com/companies/autumn-ai",
+      "Open Roles": "1",
+      "link_status": "ok"
+    },
+    {
+      "Company": "Amboras",
+      "Batch / Round": "Spring 2026",
+      "Stage": "Early",
+      "VC Backers": "Y Combinator",
+      "Team Size": "3",
+      "Size Tier": "True Founding (1–10)",
+      "Industry": "B2B",
+      "One-Liner": "AI Native Shopify",
+      "ATS Source": "Ashby (Auto-Discovered)",
+      "OSS Repo": "",
+      "Website": "https://amboras.com",
+      "Career Link": "https://jobs.ashbyhq.com/amboras",
+      "Source URL": "https://www.ycombinator.com/companies/amboras",
       "Open Roles": "1",
       "link_status": "ok"
     },
@@ -7651,23 +7668,6 @@
       "link_status": "unchecked"
     },
     {
-      "Company": "Amboras",
-      "Batch / Round": "Spring 2026",
-      "Stage": "Early",
-      "VC Backers": "Y Combinator",
-      "Team Size": "3",
-      "Size Tier": "True Founding (1–10)",
-      "Industry": "B2B",
-      "One-Liner": "AI Native Shopify",
-      "ATS Source": "YC Work at a Startup",
-      "OSS Repo": "",
-      "Website": "https://amboras.com",
-      "Career Link": "https://www.ycombinator.com/companies/amboras#jobs",
-      "Source URL": "https://www.ycombinator.com/companies/amboras",
-      "Open Roles": "0",
-      "link_status": "unchecked"
-    },
-    {
       "Company": "Altur",
       "Batch / Round": "Summer 2025",
       "Stage": "Early",
@@ -8009,6 +8009,27 @@
     }
   ],
   "jobs": [
+    {
+      "Company": "Amboras",
+      "Role/Title": "Founding AI Engineer",
+      "Role Track": "Founding Engineer",
+      "Stage": "Early",
+      "Batch / Round": "Spring 2026",
+      "VC Backers": "Y Combinator",
+      "Team Size": "3",
+      "Size Tier": "True Founding (1–10)",
+      "Founding Signal": "Exact Founding Title",
+      "Salary / Equity": "$200k–$400k + Equity",
+      "OSS Repo": "",
+      "Location": "San Francisco",
+      "Work Mode": "Onsite",
+      "Geo Scope": "Startup Hub / Onsite",
+      "Posted Date": "2026-12-05",
+      "Application Link": "https://jobs.ashbyhq.com/amboras/79f6e872-09ed-40b4-bd09-cd481d5b4f1c",
+      "Source": "Ashby",
+      "salary_min_k": 200,
+      "is_founding_builder": true
+    },
     {
       "Company": "E2B",
       "Role/Title": "Backend Product Software Engineer - San Francisco",
@@ -29383,27 +29404,6 @@
       "Geo Scope": "Worldwide / Anywhere",
       "Posted Date": "2026-10-13",
       "Application Link": "https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757",
-      "Source": "Ashby",
-      "salary_min_k": 0,
-      "is_founding_builder": false
-    },
-    {
-      "Company": "Harvey",
-      "Role/Title": "Legal Engineer Manager, Product Specialist, Munich",
-      "Role Track": "Operations & People",
-      "Stage": "Series B",
-      "Batch / Round": "Series B",
-      "VC Backers": "Sequoia / OpenAI",
-      "Team Size": "95",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Series A/B (31–100)",
-      "Salary / Equity": "",
-      "OSS Repo": "",
-      "Location": "Munich",
-      "Work Mode": "Remote",
-      "Geo Scope": "Worldwide / Anywhere",
-      "Posted Date": "2026-10-13",
-      "Application Link": "https://jobs.ashbyhq.com/harvey/20716838-7013-42d7-b1d1-df8929dac347",
       "Source": "Ashby",
       "salary_min_k": 0,
       "is_founding_builder": false

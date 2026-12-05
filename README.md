@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-05T14:52:43Z`
+- **Last Auto-Sync:** `2026-12-05T23:37:03Z`
 - **Tracked Fresh Startups Hiring:** `469` startups (**429** lean teams ≤30 people)
-- **Live Startup Openings:** `1654` active roles (**145** Effective Founding / Team ≤15 Eng • **811** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`534`), GTM & Growth (`409`), Operations & People (`202`), Systems & Infra (`200`), Product & Full-Stack (`144`)
-- **Team Size Tiers:** Series A/B (31–100) (`1203`), True Founding (1–10) (`291`), Early Seed (11–30) (`128`), Seed / Early (`32`)
+- **Live Startup Openings:** `1654` active roles (**146** Effective Founding / Team ≤15 Eng • **812** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`534`), GTM & Growth (`409`), Operations & People (`201`), Systems & Infra (`200`), Product & Full-Stack (`144`)
+- **Team Size Tiers:** Series A/B (31–100) (`1202`), True Founding (1–10) (`292`), Early Seed (11–30) (`128`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -68,6 +68,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 <!-- RADAR_TABLE:START -->
 | Startup | Role | Signal | Batch / Backers | Team | Comp / Equity | Mode | Apply |
 |---|---|---|---|---:|---|---|---|
+| **Amboras** | Founding AI Engineer | `Exact Founding Title` | Spring 2026 (Y Combinator) | 3 | $200k–$400k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/amboras/79f6e872-09ed-40b4-bd09-cd481d5b4f1c) |
 | **E2B** | Backend Product Software Engineer - San Francisco | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $175k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/96b26fcc-daa1-4311-9ae2-a38426119dfa) |
 | **Render** | Software Engineer, Build Performance | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $173k–$250k | Remote | [Apply](https://jobs.ashbyhq.com/render/73de6dd2-1c55-4061-ae71-275e6dead00d) |
 | **Lapel** | Backend Engineer, Primitives | `Early Builder (Team 14)` | Spring 2025 (Y Combinator) | 14 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/lapel/27f7ad54-00cd-46d1-b6d3-21d3a1cd974e) |
@@ -97,7 +98,6 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **Litmus** | Founding MTS | `Exact Founding Title` | Summer 2026 (Y Combinator) | 4 | $120k–$180k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/litmushiring/7693e9a2-bc0f-4b43-a5dc-cb2bb27683b3) |
 | **Firecrawl (Mendable)** | Founding Security Engineer | `Exact Founding Title` | YC (Y Combinator / Nexus) | 15 | $241k–$266k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/firecrawl/08461a33-1f61-4418-8f7c-fcafbb62e834) |
 | **Limrun** | Founding Designer | `Exact Founding Title` | Spring 2026 (Y Combinator) | 1 | Seed Equity | Remote | [Apply](https://limrun.com/careers?gh_jid=4508199009) |
-| **Brumby** | Machine Learning Engineer | `Early Builder (Team 3)` | Winter 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/Brumby/2ba9af39-7de2-46b4-a6cc-25d06d1506a1) |
 
 *Showing 30 of 1654 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->

@@ -1,18 +1,22 @@
 {
-  "checked_at": "2026-12-05T14:52:43Z",
-  "total_urls": 75,
+  "checked_at": "2026-12-05T23:37:03Z",
+  "total_urls": 76,
   "summary": {
-    "ok": 75,
+    "ok": 76,
     "protected": 0,
     "broken": 0,
     "unreachable": 0
   },
   "urls": {
+    "https://jobs.ashbyhq.com/ambral": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/agentmail": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/asimov": {
+    "https://jobs.ashbyhq.com/amboras": {
       "status": "ok",
       "code": 200
     },
@@ -20,15 +24,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/ambral": {
-      "status": "ok",
-      "code": 200
-    },
     "https://jobs.ashbyhq.com/answerthis": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/autumn": {
       "status": "ok",
       "code": 200
     },
@@ -36,39 +32,15 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/bolna": {
+    "https://jobs.ashbyhq.com/asimov": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/bootloop": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/brumby": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/cardboard": {
+    "https://jobs.ashbyhq.com/autumn": {
       "status": "ok",
       "code": 200
     },
     "https://boards.greenhouse.io/whitespace": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/vercel": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/burnt": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/preload": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/openwork": {
       "status": "ok",
       "code": 200
     },
@@ -80,43 +52,23 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/cognition": {
+    "https://boards.greenhouse.io/openwork": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/casco": {
+    "https://boards.greenhouse.io/vercel": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/composio": {
+    "https://jobs.ashbyhq.com/bolna": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/chestnut": {
+    "https://boards.greenhouse.io/preload": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/e2b": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/diligencesquared": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/elevenlabs": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://boards.greenhouse.io/limrun": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/flai": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/claylabs": {
+    "https://boards.greenhouse.io/burnt": {
       "status": "ok",
       "code": 200
     },
@@ -124,15 +76,31 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/brumby": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/cardboard": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/chestnut": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/casco": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/cognition": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/claylabs": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/comena": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/cosmic-robotics": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/dedalus-labs": {
       "status": "ok",
       "code": 200
     },
@@ -140,67 +108,23 @@
       "status": "ok",
       "code": 200
     },
+    "https://boards.greenhouse.io/limrun": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/e2b": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/elevenlabs": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/dedalus-labs": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/dispatch": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/hedge": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/harvey": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/lance": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/interfere": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/fernstone": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/linear": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/guild": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/frontier": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/modal": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/hypercubic": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/halluminate": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/idler": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/litmushiring": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/lapel": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/luminal": {
       "status": "ok",
       "code": 200
     },
@@ -208,11 +132,67 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/misolabs": {
+    "https://jobs.ashbyhq.com/diligencesquared": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/relling": {
+    "https://jobs.ashbyhq.com/fernstone": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/flai": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/frontier": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/guild": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/cosmic-robotics": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/bootloop": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/halluminate": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/hypercubic": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/linear": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/hedge": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/idler": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/interfere": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/modal": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/lapel": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/lance": {
       "status": "ok",
       "code": 200
     },
@@ -220,7 +200,31 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/litmushiring": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/mangodesk": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/luminal": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/harvey": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/misolabs": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/onerobot": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/polymath": {
       "status": "ok",
       "code": 200
     },
@@ -228,7 +232,7 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/replit": {
+    "https://jobs.ashbyhq.com/composio": {
       "status": "ok",
       "code": 200
     },
@@ -240,7 +244,11 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/sarvam": {
+    "https://jobs.ashbyhq.com/pax-historia": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/relling": {
       "status": "ok",
       "code": 200
     },
@@ -248,15 +256,15 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/reacher": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.ashbyhq.com/pocket": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/pax-historia": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/polymath": {
+    "https://jobs.ashbyhq.com/sarvam": {
       "status": "ok",
       "code": 200
     },
@@ -264,31 +272,15 @@
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/sygaldry-technologies": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/uplane": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/tenor": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/tsenta": {
-      "status": "ok",
-      "code": 200
-    },
     "https://jobs.ashbyhq.com/sf-tensor": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/triggerdev": {
+    "https://jobs.ashbyhq.com/replit": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/veritus": {
+    "https://jobs.ashbyhq.com/sygaldry-technologies": {
       "status": "ok",
       "code": 200
     },
@@ -296,15 +288,27 @@
       "status": "ok",
       "code": 200
     },
+    "https://jobs.ashbyhq.com/triggerdev": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/tsenta": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/tenor": {
+      "status": "ok",
+      "code": 200
+    },
+    "https://jobs.ashbyhq.com/veritus": {
+      "status": "ok",
+      "code": 200
+    },
     "https://jobs.lever.co/blue": {
       "status": "ok",
       "code": 200
     },
-    "https://jobs.ashbyhq.com/mangodesk": {
-      "status": "ok",
-      "code": 200
-    },
-    "https://jobs.ashbyhq.com/reacher": {
+    "https://jobs.ashbyhq.com/uplane": {
       "status": "ok",
       "code": 200
     }
