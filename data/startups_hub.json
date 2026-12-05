@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-05T05:07:25Z",
+  "generated_at": "2026-12-05T14:52:43Z",
   "as_of_date": "2026-12-05",
-  "total_startups": 468,
+  "total_startups": 469,
   "total_jobs": 1654,
   "founding_count": 145,
   "early_team_jobs": 419,
@@ -24,7 +24,7 @@
     "Seed / Early": 32
   },
   "link_health": {
-    "checked_at": "2026-12-05T05:07:25Z",
+    "checked_at": "2026-12-05T14:52:43Z",
     "total_urls": 75,
     "summary": {
       "ok": 75,
@@ -5734,7 +5734,7 @@
       "Batch / Round": "Spring 2026",
       "Stage": "Early",
       "VC Backers": "Y Combinator",
-      "Team Size": "4",
+      "Team Size": "5",
       "Size Tier": "True Founding (1–10)",
       "Industry": "Healthcare",
       "One-Liner": "AI-native CRO for clinical trial operations",
@@ -6185,6 +6185,23 @@
       "Website": "http://f2.ai",
       "Career Link": "https://www.ycombinator.com/companies/f2#jobs",
       "Source URL": "https://www.ycombinator.com/companies/f2",
+      "Open Roles": "0",
+      "link_status": "unchecked"
+    },
+    {
+      "Company": "Experiential Labs",
+      "Batch / Round": "Summer 2026",
+      "Stage": "Early",
+      "VC Backers": "Y Combinator",
+      "Team Size": "2",
+      "Size Tier": "True Founding (1–10)",
+      "Industry": "B2B, Infrastructure",
+      "One-Liner": "Open source AI gateway that turns your traffic into better models",
+      "ATS Source": "YC Work at a Startup",
+      "OSS Repo": "",
+      "Website": "https://experientiallabs.ai",
+      "Career Link": "https://www.ycombinator.com/companies/experiential-labs#jobs",
+      "Source URL": "https://www.ycombinator.com/companies/experiential-labs",
       "Open Roles": "0",
       "link_status": "unchecked"
     },
@@ -6652,7 +6669,7 @@
       "Batch / Round": "Winter 2026",
       "Stage": "Early",
       "VC Backers": "Y Combinator",
-      "Team Size": "3",
+      "Team Size": "4",
       "Size Tier": "True Founding (1–10)",
       "Industry": "Fintech, Credit and Lending",
       "One-Liner": "Agentic Mortgage Origination",
@@ -11144,7 +11161,7 @@
     },
     {
       "Company": "PostHog",
-      "Role/Title": "Talent Partner - U.S.",
+      "Role/Title": "Talent Partner - North America",
       "Role Track": "Operations & People",
       "Stage": "Series B",
       "Batch / Round": "YC W20",
@@ -43174,6 +43191,26 @@
       "source": "Inc42 India",
       "region": "India",
       "company_hint": "",
+      "amount_label": "",
+      "round_stage": "",
+      "title": "Madhuri Dixit’s Son Ryan Nene’s AI Startup Interlatent Secures Y Combinator Backing",
+      "link": "https://inc42.com/buzz/madhuri-dixits-son-ryan-nenes-ai-startup-interlatent-secures-y-combinator-backing/",
+      "published": "Sat, 05 Dec 2026 11:18"
+    },
+    {
+      "source": "Inc42 India",
+      "region": "India",
+      "company_hint": "",
+      "amount_label": "",
+      "round_stage": "",
+      "title": "InCred’s H1 FY27 Profit Jumps 65% YoY To ₹320 Cr, Eyes Secured Lending Expansion",
+      "link": "https://inc42.com/buzz/increds-h1-fy27-profit-jumps-65-yoy-to-%e2%82%b9320-cr-eyes-secured-lending-expansion/",
+      "published": "Sat, 05 Dec 2026 10:14"
+    },
+    {
+      "source": "Inc42 India",
+      "region": "India",
+      "company_hint": "",
       "amount_label": "$219Mn",
       "round_stage": "",
       "title": "From Astrobase To Secret Alchemist  — Indian Startups Raised About $219 Mn This Week",
@@ -43189,16 +43226,6 @@
       "title": "Gaurav Munjal’s New Consumer AI Startup Magic Raises $11 Mn At $55 Mn Valuation",
       "link": "https://inc42.com/buzz/gaurav-munjals-new-consumer-ai-startup-magic-raises-11-mn-at-55-mn-valuation-_/",
       "published": "Fri, 04 Dec 2026 09:56"
-    },
-    {
-      "source": "Inc42 India",
-      "region": "India",
-      "company_hint": "",
-      "amount_label": "",
-      "round_stage": "",
-      "title": "SUK-M Bags Funding To Develop Nuclear Power For Industrial Users",
-      "link": "https://inc42.com/startups/suk-m-bags-funding-to-develop-nuclear-power-for-industrial-users/",
-      "published": "Fri, 04 Dec 2026 04:48"
     },
     {
       "source": "Sifted EU",

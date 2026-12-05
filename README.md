@@ -20,8 +20,8 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-05T05:07:25Z`
-- **Tracked Fresh Startups Hiring:** `468` startups (**428** lean teams ≤30 people)
+- **Last Auto-Sync:** `2026-12-05T14:52:43Z`
+- **Tracked Fresh Startups Hiring:** `469` startups (**429** lean teams ≤30 people)
 - **Live Startup Openings:** `1654` active roles (**145** Effective Founding / Team ≤15 Eng • **811** with salary disclosed)
 - **Role Tracks:** Generalist / Ops (`534`), GTM & Growth (`409`), Operations & People (`202`), Systems & Infra (`200`), Product & Full-Stack (`144`)
 - **Team Size Tiers:** Series A/B (31–100) (`1203`), True Founding (1–10) (`291`), Early Seed (11–30) (`128`), Seed / Early (`32`)
