@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-04T20:04:18Z`
+- **Last Auto-Sync:** `2026-12-05T05:07:25Z`
 - **Tracked Fresh Startups Hiring:** `468` startups (**428** lean teams ≤30 people)
 - **Live Startup Openings:** `1654` active roles (**145** Effective Founding / Team ≤15 Eng • **811** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`535`), GTM & Growth (`407`), Operations & People (`203`), Systems & Infra (`200`), Product & Full-Stack (`144`)
-- **Team Size Tiers:** Series A/B (31–100) (`1204`), True Founding (1–10) (`290`), Early Seed (11–30) (`128`), Seed / Early (`32`)
+- **Role Tracks:** Generalist / Ops (`534`), GTM & Growth (`409`), Operations & People (`202`), Systems & Infra (`200`), Product & Full-Stack (`144`)
+- **Team Size Tiers:** Series A/B (31–100) (`1203`), True Founding (1–10) (`291`), Early Seed (11–30) (`128`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -76,7 +76,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **Lapel** | Backend Engineer, Generalist | `Early Builder (Team 14)` | Spring 2025 (Y Combinator) | 14 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/lapel/0ecdf39e-f040-45b3-988b-be1b9f3ff414) |
 | **Lapel** | Design Engineer | `Early Builder (Team 14)` | Spring 2025 (Y Combinator) | 14 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/lapel/926ec5bd-8772-42fa-94f4-8ec45e8aeaa6) |
 | **Lapel** | Product Engineer | `Early Builder (Team 14)` | Spring 2025 (Y Combinator) | 14 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/lapel/b213d089-85db-422a-8c67-0116f619950a) |
-| **E2B** | Security Engineer | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $130k–$220k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/c4743f3a-333a-4d6c-8c50-0378f3bb7dac) |
+| **E2B** | Security Engineer | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $130k–$220k | Remote | [Apply](https://jobs.ashbyhq.com/e2b/c4743f3a-333a-4d6c-8c50-0378f3bb7dac) |
 | **E2B** | Backend SWE – Enterprise | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $175k–$350k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/ad6febd3-7e17-403a-9449-fef78a8bb163) |
 | **Revion** | Founding Engineer | `Exact Founding Title` | Winter 2026 (Y Combinator) | 10 | $150k–$275k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/revion/c8caf99b-c916-4754-83d0-0aafb9de62e2) |
 | **Frontier Computing** | Founding Senior/Staff Voice AI Engineer | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | $180k–$300k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/frontier/cc34ac2b-e325-4b22-84f1-1d31293e4f32) |
