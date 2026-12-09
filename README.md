@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-08T17:25:43Z`
+- **Last Auto-Sync:** `2026-12-09T03:00:53Z`
 - **Tracked Fresh Startups Hiring:** `466` startups (**426** lean teams ≤30 people)
-- **Live Startup Openings:** `1607` active roles (**148** Effective Founding / Team ≤15 Eng • **799** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`508`), GTM & Growth (`413`), Systems & Infra (`194`), Operations & People (`193`), Product & Full-Stack (`132`)
-- **Team Size Tiers:** Series A/B (31–100) (`1155`), True Founding (1–10) (`291`), Early Seed (11–30) (`129`), Seed / Early (`32`)
+- **Live Startup Openings:** `1591` active roles (**147** Effective Founding / Team ≤15 Eng • **802** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`500`), GTM & Growth (`411`), Operations & People (`194`), Systems & Infra (`191`), Product & Full-Stack (`131`)
+- **Team Size Tiers:** Series A/B (31–100) (`1140`), True Founding (1–10) (`291`), Early Seed (11–30) (`128`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -99,7 +99,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **AgentMail** | Founding Strategy & Operations Lead | `Exact Founding Title` | Summer 2025 (Y Combinator) | 10 | $110k–$175k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/AgentMail/6eec5550-db2b-4d8a-ad58-63a5891f1626) |
 | **E2B** | Software Engineer, Infrastructure | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/b183352f-bfbb-42fa-9e8f-a03f42162b74) |
 
-*Showing 30 of 1607 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1591 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 
