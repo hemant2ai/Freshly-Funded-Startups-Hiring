@@ -20,7 +20,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-11T10:29:56Z`
+- **Last Auto-Sync:** `2026-12-11T10:37:22Z`
 - **Tracked Fresh Startups Hiring:** `466` startups (**426** lean teams ≤30 people)
 - **Live Startup Openings:** `1597` active roles (**127** Effective Founding / Team ≤15 Eng • **791** with salary disclosed)
 - **Role Tracks:** Generalist / Ops (`491`), GTM & Growth (`422`), Operations & People (`211`), Systems & Infra (`191`), Product & Full-Stack (`132`)

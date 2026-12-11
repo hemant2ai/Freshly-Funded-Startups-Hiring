@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T10:29:56Z",
+  "generated_at": "2026-12-11T10:37:22Z",
   "as_of_date": "2026-12-11",
   "total_startups": 466,
   "total_jobs": 1597,
@@ -24,7 +24,7 @@
     "Seed / Early": 32
   },
   "link_health": {
-    "checked_at": "2026-12-11T05:23:22Z",
+    "checked_at": "2026-12-11T10:37:22Z",
     "total_urls": 73,
     "summary": {
       "ok": 73,
@@ -20381,11 +20381,11 @@
       "Founding Signal": "True Founding (1–10)",
       "Salary / Equity": "",
       "OSS Repo": "",
-      "Location": "Deer Park, Texas",
+      "Location": "Pasadena, TX",
       "Work Mode": "Onsite",
       "Geo Scope": "Startup Hub / Onsite",
       "Posted Date": "2026-11-19",
-      "Application Link": "https://job-boards.greenhouse.io/openwork/jobs/4503801009",
+      "Application Link": "https://job-boards.greenhouse.io/openwork/jobs/4378749009",
       "Source": "Greenhouse",
       "salary_min_k": 0,
       "is_founding_builder": false
@@ -20402,11 +20402,11 @@
       "Founding Signal": "True Founding (1–10)",
       "Salary / Equity": "",
       "OSS Repo": "",
-      "Location": "Pasadena, TX",
+      "Location": "Deer Park, Texas",
       "Work Mode": "Onsite",
       "Geo Scope": "Startup Hub / Onsite",
       "Posted Date": "2026-11-19",
-      "Application Link": "https://job-boards.greenhouse.io/openwork/jobs/4378749009",
+      "Application Link": "https://job-boards.greenhouse.io/openwork/jobs/4503801009",
       "Source": "Greenhouse",
       "salary_min_k": 0,
       "is_founding_builder": false
