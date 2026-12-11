@@ -62,21 +62,28 @@ def classify_role_track(title: str) -> str:
         k in t
         for k in (
             "recruiter", "recruiting", "talent", "people ", "human resources", "business operations",
-            "chief of staff", "finance", "controller", "accounting", "legal", "counsel", "office manager", "executive assistant",
+            "operations lead", "chief of staff", "finance", "controller", "accounting", "legal",
+            "counsel", "office manager", "executive assistant", "underwriter", "wholesale broker", "head of markets",
         )
     ):
         return "Operations & People"
     if any(
         k in t
         for k in (
-            "partnership", "gtm", "growth", "sales", "account executive", "bdr", "sdr",
-            "customer success", "solutions", "marketing", "devrel", "developer advocate", "community",
+            "partnership", "gtm", "growth", "sales", "account executive", "account manager",
+            "bdr", "sdr", "customer success", "solutions", "marketing", "devrel", "developer advocate", "community",
         )
     ):
         return "GTM & Growth"
     if any(k in t for k in ("brand designer", "visual designer", "graphic designer", "ui/ux", "ux designer", "product designer")):
         return "Design & UX"
-    if any(k in t for k in ("founding", "0 to 1", "0-to-1", "employee #1", "first engineer")):
+    if any(k in t for k in ("founding", "0 to 1", "0-to-1", "employee #1", "first engineer")) and any(
+        e in t
+        for e in (
+            "engineer", "software", "developer", "ai ", "ai/", "ml", "full stack", "fullstack",
+            "backend", "frontend", "systems", "infra", "embedded", "mobile", "cto", "architect", "tech",
+        )
+    ):
         return "Founding Engineer"
     if any(k in t for k in ("ai ", "ai/", "ml", "machine learning", "llm", "agent", "research scientist", "inference", "applied scientist", "forward deployed")):
         return "AI / ML & Agents"
@@ -119,9 +126,14 @@ def extract_comp(text: str, ashby_comp: Any = None) -> str:
         for comp in ashby_comp.get("summaryComponents") or []:
             if isinstance(comp, dict) and str(comp.get("compensationType") or "").lower() == "salary":
                 lo, hi = comp.get("minValue"), comp.get("maxValue")
-                if lo:
-                    cur = "€" if str(comp.get("currencyCode") or "").upper() == "EUR" else ("£" if str(comp.get("currencyCode") or "").upper() == "GBP" else "$")
-                    sal_str = _fmt_k(int(lo), int(hi) if hi else None, cur)
+                lo_val = int(round(float(lo))) if lo not in (None, "") else 0
+                hi_val = int(round(float(hi))) if hi not in (None, "") else 0
+                cur = "€" if str(comp.get("currencyCode") or "").upper() == "EUR" else ("£" if str(comp.get("currencyCode") or "").upper() == "GBP" else "$")
+                if lo_val >= 20_000:
+                    sal_str = _fmt_k(lo_val, hi_val if hi_val > lo_val else None, cur)
+                    break
+                if lo_val == 0 and hi_val >= 20_000:
+                    sal_str = f"Up to {cur}{hi_val // 1000}k"
                     break
         if not sal_str:
             for k in ("scrapeableCompensationSalarySummary", "compensationTierSummary"):
@@ -423,8 +435,13 @@ def fetch_hn_hiring(cfg: dict[str, Any], fetch_json: Any = _fetch_json) -> list[
     hits = search.get("hits", []) if isinstance(search, dict) else []
     if not hits:
         return []
-    story_id = hits[0].get("objectID")
-    story_title = str(hits[0].get("title") or "Ask HN: Who is hiring?")
+    hits_sorted = sorted(hits, key=lambda h: int(h.get("created_at_i") or 0), reverse=True)
+    chosen = next(
+        (h for h in hits_sorted if "who is hiring" in str(h.get("title") or "").lower()),
+        hits_sorted[0],
+    )
+    story_id = chosen.get("objectID")
+    story_title = str(chosen.get("title") or "Ask HN: Who is hiring?")
     item = fetch_json(cfg["item_url_template"].format(id=story_id))
     out: list[dict[str, str]] = []
     for ch in (item.get("children") or []):

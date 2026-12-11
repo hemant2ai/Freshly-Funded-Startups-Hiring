@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-11T05:23:22Z`
+- **Last Auto-Sync:** `2026-12-11T10:29:56Z`
 - **Tracked Fresh Startups Hiring:** `466` startups (**426** lean teams ≤30 people)
-- **Live Startup Openings:** `1596` active roles (**144** Effective Founding / Team ≤15 Eng • **793** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`499`), GTM & Growth (`411`), Operations & People (`197`), Systems & Infra (`191`), Product & Full-Stack (`132`)
-- **Team Size Tiers:** Series A/B (31–100) (`1142`), True Founding (1–10) (`287`), Early Seed (11–30) (`135`), Seed / Early (`32`)
+- **Live Startup Openings:** `1597` active roles (**127** Effective Founding / Team ≤15 Eng • **791** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`491`), GTM & Growth (`422`), Operations & People (`211`), Systems & Infra (`191`), Product & Full-Stack (`132`)
+- **Team Size Tiers:** Series A/B (31–100) (`1140`), True Founding (1–10) (`288`), Early Seed (11–30) (`137`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -90,16 +90,16 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **Cosmic Robotics** | Robotics Software Engineer - Core/System | `Early Builder (Team 8)` | Summer 2026 (Y Combinator) | 8 | Seed Equity | Onsite | [Apply](https://jobs.ashbyhq.com/cosmic-robotics/f3fd6f58-3ded-4858-b881-c16f0b14ab60) |
 | **Render** | Software Engineer, Platform Security (All Levels) | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $170k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/566c3a20-bfc3-4ba0-a6f4-d378e05a5525) |
 | **Parameter** | Member of Technical Staff, Engineering | `Early Builder (Team 14)` | Winter 2026 (Y Combinator) | 14 | $200k–$300k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/parameter/571cfba3-938d-42fa-815e-8743b5dfa2c6) |
-| **Praxis Robotics** | Founding Operations Lead | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/praxisrobotics/0223884e-dc56-4fb0-ac31-df8f9c7dec8d) |
 | **Render** | Software Engineer, Application Security (all levels) | `Early Builder (Team 3)` | Winter 2027 (Y Combinator) | 3 | $170k–$290k | Remote | [Apply](https://jobs.ashbyhq.com/render/9c7e862a-c9fe-48a8-aaf8-26f8e25c66f5) |
 | **Praxis Robotics** | Founding Robotics Perception Engineer | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/praxisrobotics/e5e43fe8-eecb-4760-8d80-a63a68b873c2) |
 | **Praxis Robotics** | Founding Engineering Lead, Data Platform | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/praxisrobotics/37314868-3ecd-469f-a1e7-e41d8e652485) |
 | **Praxis Robotics** | Founding Member of Technical Staff, Product Engineer | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/praxisrobotics/53be4334-271d-4437-b774-db1b648b345f) |
 | **Reacher** | Product Lead, Brand Platform | `Early Builder (Team 10)` | Summer 2025 (Y Combinator) | 10 | $135k–$165k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/reacher/fa27c9e9-5e48-4a94-819e-493b1b4e13b1) |
 | **E2B** | Site Reliability Engineer - Platform | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/2a86d352-77a2-4b32-9b36-7a0cef76262f) |
-| **AgentMail** | Founding Strategy & Operations Lead | `Exact Founding Title` | Summer 2025 (Y Combinator) | 10 | $110k–$175k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/AgentMail/6eec5550-db2b-4d8a-ad58-63a5891f1626) |
+| **E2B** | Software Engineer, Infrastructure | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/b183352f-bfbb-42fa-9e8f-a03f42162b74) |
+| **E2B** | Software Engineer, Systems | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/98c4b5ca-05c0-4456-9b86-78fa4922d448) |
 
-*Showing 30 of 1596 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1597 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 

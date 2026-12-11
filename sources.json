@@ -32,7 +32,7 @@
   },
   "hn_hiring": {
     "enabled": true,
-    "search_url": "https://hn.algolia.com/api/v1/search?query=Ask%20HN%3A%20Who%20is%20hiring&tags=ask_hn&hitsPerPage=1",
+    "search_url": "https://hn.algolia.com/api/v1/search_by_date?query=%22Ask%20HN%3A%20Who%20is%20hiring%22&tags=ask_hn&hitsPerPage=5",
     "item_url_template": "https://hn.algolia.com/api/v1/items/{id}",
     "max_items": 40
   },

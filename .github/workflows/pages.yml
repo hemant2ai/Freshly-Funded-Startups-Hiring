@@ -3,9 +3,6 @@ name: Deploy Startup Radar Portal (GitHub Pages)
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Auto-Sync Startup Hiring Radar"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:

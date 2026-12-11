@@ -21,8 +21,15 @@ class TestStartupRadar(unittest.TestCase):
         self.assertEqual(sync_startups.classify_role_track("Distributed Systems Rust Engineer"), "Systems & Infra")
         self.assertEqual(sync_startups.classify_role_track("Founding Recruiter"), "Operations & People")
         self.assertEqual(sync_startups.classify_role_track("Founding Business Operations"), "Operations & People")
+        self.assertEqual(sync_startups.classify_role_track("Founding Underwriter"), "Operations & People")
+        self.assertEqual(sync_startups.classify_role_track("Founding Account Manager"), "GTM & Growth")
         self.assertEqual(sync_startups.classify_role_track("Platform Partnerships Lead"), "GTM & Growth")
         self.assertEqual(sync_startups.classify_role_track("Brand Designer"), "Design & UX")
+
+        self.assertEqual(
+            sync_startups.extract_comp("Equity included", {"summaryComponents": [{"compensationType": "Salary", "minValue": 0, "maxValue": 280000, "currencyCode": "USD"}]}),
+            "Up to $280k + Equity",
+        )
 
         self.assertTrue(sync_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "8"}))
         self.assertFalse(sync_startups.is_effective_founding({"Role Track": "Systems & Infra", "Team Size": "50"}))
