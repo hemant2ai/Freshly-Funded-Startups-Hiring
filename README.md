@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-11T22:39:14Z`
+- **Last Auto-Sync:** `2026-12-12T12:55:33Z`
 - **Tracked Fresh Startups Hiring:** `468` startups (**428** lean teams ≤30 people)
-- **Live Startup Openings:** `1592` active roles (**126** Effective Founding / Team ≤15 Eng • **779** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`487`), GTM & Growth (`422`), Operations & People (`211`), Systems & Infra (`191`), Product & Full-Stack (`130`)
-- **Team Size Tiers:** Series A/B (31–100) (`1136`), True Founding (1–10) (`287`), Early Seed (11–30) (`137`), Seed / Early (`32`)
+- **Live Startup Openings:** `1591` active roles (**126** Effective Founding / Team ≤15 Eng • **777** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`485`), GTM & Growth (`426`), Operations & People (`212`), Systems & Infra (`191`), Product & Full-Stack (`126`)
+- **Team Size Tiers:** Series A/B (31–100) (`1134`), True Founding (1–10) (`288`), Early Seed (11–30) (`137`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -99,7 +99,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **E2B** | Software Engineer, Infrastructure | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/b183352f-bfbb-42fa-9e8f-a03f42162b74) |
 | **E2B** | Software Engineer, Systems | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/98c4b5ca-05c0-4456-9b86-78fa4922d448) |
 
-*Showing 30 of 1592 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1591 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 
