@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-18T03:07:49Z`
-- **Tracked Fresh Startups Hiring:** `475` startups (**435** lean teams ≤30 people)
-- **Live Startup Openings:** `1647` active roles (**108** Effective Founding / Team ≤15 Eng • **790** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`534`), GTM & Growth (`441`), Operations & People (`208`), Systems & Infra (`187`), Product & Full-Stack (`117`)
-- **Team Size Tiers:** Series A/B (31–100) (`1156`), True Founding (1–10) (`263`), Early Seed (11–30) (`196`), Seed / Early (`32`)
+- **Last Auto-Sync:** `2026-12-18T11:45:17Z`
+- **Tracked Fresh Startups Hiring:** `474` startups (**435** lean teams ≤30 people)
+- **Live Startup Openings:** `1573` active roles (**108** Effective Founding / Team ≤15 Eng • **733** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`499`), GTM & Growth (`437`), Operations & People (`205`), Systems & Infra (`171`), Product & Full-Stack (`111`)
+- **Team Size Tiers:** Series A/B (31–100) (`1158`), True Founding (1–10) (`263`), Early Seed (11–30) (`120`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -99,7 +99,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **E2B** | Software Engineer, Infrastructure | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/b183352f-bfbb-42fa-9e8f-a03f42162b74) |
 | **E2B** | Software Engineer, Systems | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/98c4b5ca-05c0-4456-9b86-78fa4922d448) |
 
-*Showing 30 of 1647 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1573 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 
