@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-17T21:37:32Z`
+- **Last Auto-Sync:** `2026-12-18T03:07:49Z`
 - **Tracked Fresh Startups Hiring:** `475` startups (**435** lean teams ≤30 people)
-- **Live Startup Openings:** `1642` active roles (**107** Effective Founding / Team ≤15 Eng • **784** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`532`), GTM & Growth (`443`), Operations & People (`206`), Systems & Infra (`184`), Product & Full-Stack (`117`)
-- **Team Size Tiers:** Series A/B (31–100) (`1153`), True Founding (1–10) (`261`), Early Seed (11–30) (`196`), Seed / Early (`32`)
+- **Live Startup Openings:** `1647` active roles (**108** Effective Founding / Team ≤15 Eng • **790** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`534`), GTM & Growth (`441`), Operations & People (`208`), Systems & Infra (`187`), Product & Full-Stack (`117`)
+- **Team Size Tiers:** Series A/B (31–100) (`1156`), True Founding (1–10) (`263`), Early Seed (11–30) (`196`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -68,6 +68,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 <!-- RADAR_TABLE:START -->
 | Startup | Role | Signal | Batch / Backers | Team | Comp / Equity | Mode | Apply |
 |---|---|---|---|---:|---|---|---|
+| **Halluminate** | Member of Technical Staff - IT Engineer | `Early Builder (Team 5)` | Summer 2025 (Y Combinator) | 5 | $160k–$210k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/halluminate/9927cca0-6fd1-4b2b-988d-f4e8a8e49e85) |
 | **Trigger.dev** | Compliance & Security Lead | `Early Builder (Team 12)` | YC W23 (Y Combinator) | 12 | Equity Disclosed | Remote | [Apply](https://jobs.ashbyhq.com/triggerdev/d6edd660-0996-4067-8df3-99095476ae76) |
 | **Halluminate** | Member of Technical Staff - Security Engineer | `Early Builder (Team 5)` | Summer 2025 (Y Combinator) | 5 | $253k–$321k + Equity | Onsite | [Apply](https://jobs.ashbyhq.com/halluminate/cb25d12d-5467-4c35-b542-9d37702757a2) |
 | **Hypercubic** | Founding Software Engineer (Backend) - Intern | `Exact Founding Title` | Fall 2025 (Y Combinator) | 7 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/hypercubic/3eccd189-8e95-4279-abf5-b790534fca2f) |
@@ -97,9 +98,8 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **E2B** | Site Reliability Engineer - Platform | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/2a86d352-77a2-4b32-9b36-7a0cef76262f) |
 | **E2B** | Software Engineer, Infrastructure | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/b183352f-bfbb-42fa-9e8f-a03f42162b74) |
 | **E2B** | Software Engineer, Systems | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/98c4b5ca-05c0-4456-9b86-78fa4922d448) |
-| **Firecrawl (Mendable)** | Founding Security Engineer | `Exact Founding Title` | YC (Y Combinator / Nexus) | 15 | $297k–$330k + Equity | Remote | [Apply](https://jobs.ashbyhq.com/firecrawl/08461a33-1f61-4418-8f7c-fcafbb62e834) |
 
-*Showing 30 of 1642 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1647 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 
