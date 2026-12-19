@@ -1,30 +1,30 @@
 {
-  "generated_at": "2026-12-19T11:13:24Z",
+  "generated_at": "2026-12-19T16:14:20Z",
   "as_of_date": "2026-12-19",
   "total_startups": 475,
-  "total_jobs": 1611,
+  "total_jobs": 1610,
   "founding_count": 128,
   "early_team_jobs": 431,
-  "oss_jobs_count": 503,
-  "disclosed_comp_count": 773,
+  "oss_jobs_count": 502,
+  "disclosed_comp_count": 772,
   "track_counts": {
     "Product & Full-Stack": 123,
     "Systems & Infra": 178,
     "Founding Engineer": 27,
     "AI / ML & Agents": 102,
     "Generalist / Ops": 515,
-    "GTM & Growth": 443,
+    "GTM & Growth": 442,
     "Operations & People": 202,
     "Design & UX": 21
   },
   "size_tier_counts": {
     "True Founding (1–10)": 307,
     "Early Seed (11–30)": 124,
-    "Series A/B (31–100)": 1148,
+    "Series A/B (31–100)": 1147,
     "Seed / Early": 32
   },
   "link_health": {
-    "checked_at": "2026-12-19T11:13:24Z",
+    "checked_at": "2026-12-19T16:14:20Z",
     "total_urls": 73,
     "summary": {
       "ok": 73,
@@ -82,7 +82,7 @@
       "Website": "https://grafana.com",
       "Career Link": "https://boards.greenhouse.io/grafanalabs",
       "Source URL": "https://grafana.com",
-      "Open Roles": "111",
+      "Open Roles": "110",
       "link_status": "ok"
     },
     {
@@ -20310,27 +20310,6 @@
       "Application Link": "https://job-boards.greenhouse.io/grafanalabs/jobs/6239639004",
       "Source": "Greenhouse",
       "salary_min_k": 204,
-      "is_founding_builder": false
-    },
-    {
-      "Company": "Grafana Labs",
-      "Role/Title": "Senior Strategic Marketing Manager | East Coast | Remote",
-      "Role Track": "GTM & Growth",
-      "Stage": "Growth",
-      "Batch / Round": "Sequoia",
-      "VC Backers": "Lightspeed / Sequoia",
-      "Team Size": "95",
-      "Size Tier": "Series A/B (31–100)",
-      "Founding Signal": "Series A/B (31–100)",
-      "Salary / Equity": "$160k–$195k",
-      "OSS Repo": "https://github.com/grafana/grafana",
-      "Location": "United States (Remote)",
-      "Work Mode": "Remote",
-      "Geo Scope": "US Work Auth Only",
-      "Posted Date": "2026-12-02",
-      "Application Link": "https://job-boards.greenhouse.io/grafanalabs/jobs/6226523004",
-      "Source": "Greenhouse",
-      "salary_min_k": 160,
       "is_founding_builder": false
     },
     {
@@ -42395,26 +42374,6 @@
       "title": "Exclusive: D2C Brand Tuco Kids In Talks To Raise $8 Mn From Sorin Investments, Existing Investors",
       "link": "https://inc42.com/buzz/tuco-kids-in-talks-to-raise-8-mn-at-inr-600-cr-valuation-sorin-investments-joins-round/",
       "published": "Fri, 18 Dec 2026 11:46"
-    },
-    {
-      "source": "Inc42 India",
-      "region": "India",
-      "company_hint": "",
-      "amount_label": "",
-      "round_stage": "",
-      "title": "Supply Chain Startup Prozo Raises ₹330 Cr In L Catterton-Led Round",
-      "link": "https://inc42.com/buzz/supply-chain-startup-prozo-raises-%e2%82%b9330-cr-in-l-catterton-led-round/",
-      "published": "Fri, 18 Dec 2026 07:28"
-    },
-    {
-      "source": "Inc42 India",
-      "region": "India",
-      "company_hint": "",
-      "amount_label": "",
-      "round_stage": "",
-      "title": "Blume Ventures To Close Fifth Fund At ₹2,400 Cr To Back Deeptech, AI Startups",
-      "link": "https://inc42.com/buzz/blume-ventures-to-close-fifth-fund-at-%e2%82%b92400-cr-to-back-deeptech-ai-startups/",
-      "published": "Fri, 18 Dec 2026 06:31"
     },
     {
       "source": "Sifted EU",

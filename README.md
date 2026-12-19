@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-19T11:13:24Z`
+- **Last Auto-Sync:** `2026-12-19T16:14:20Z`
 - **Tracked Fresh Startups Hiring:** `475` startups (**436** lean teams ≤30 people)
-- **Live Startup Openings:** `1611` active roles (**128** Effective Founding / Team ≤15 Eng • **773** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`515`), GTM & Growth (`443`), Operations & People (`202`), Systems & Infra (`178`), Product & Full-Stack (`123`)
-- **Team Size Tiers:** Series A/B (31–100) (`1148`), True Founding (1–10) (`307`), Early Seed (11–30) (`124`), Seed / Early (`32`)
+- **Live Startup Openings:** `1610` active roles (**128** Effective Founding / Team ≤15 Eng • **772** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`515`), GTM & Growth (`442`), Operations & People (`202`), Systems & Infra (`178`), Product & Full-Stack (`123`)
+- **Team Size Tiers:** Series A/B (31–100) (`1147`), True Founding (1–10) (`307`), Early Seed (11–30) (`124`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -99,7 +99,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **Praxis Robotics** | Founding Robotics Perception Engineer | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/praxisrobotics/e5e43fe8-eecb-4760-8d80-a63a68b873c2) |
 | **Praxis Robotics** | Founding Engineering Lead, Data Platform | `Exact Founding Title` | Summer 2026 (Y Combinator) | 3 | Equity Disclosed | Onsite | [Apply](https://jobs.ashbyhq.com/praxisrobotics/37314868-3ecd-469f-a1e7-e41d8e652485) |
 
-*Showing 30 of 1611 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1610 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 
