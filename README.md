@@ -20,11 +20,11 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 ## Live Snapshot
 
 <!-- RADAR_STATS:START -->
-- **Last Auto-Sync:** `2026-12-18T21:25:44Z`
+- **Last Auto-Sync:** `2026-12-19T03:01:10Z`
 - **Tracked Fresh Startups Hiring:** `474` startups (**435** lean teams ≤30 people)
-- **Live Startup Openings:** `1568` active roles (**109** Effective Founding / Team ≤15 Eng • **730** with salary disclosed)
-- **Role Tracks:** Generalist / Ops (`498`), GTM & Growth (`437`), Operations & People (`203`), Systems & Infra (`171`), Product & Full-Stack (`115`)
-- **Team Size Tiers:** Series A/B (31–100) (`1148`), True Founding (1–10) (`264`), Early Seed (11–30) (`124`), Seed / Early (`32`)
+- **Live Startup Openings:** `1569` active roles (**109** Effective Founding / Team ≤15 Eng • **733** with salary disclosed)
+- **Role Tracks:** Generalist / Ops (`500`), GTM & Growth (`439`), Operations & People (`201`), Systems & Infra (`170`), Product & Full-Stack (`115`)
+- **Team Size Tiers:** Series A/B (31–100) (`1149`), True Founding (1–10) (`264`), Early Seed (11–30) (`124`), Seed / Early (`32`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -99,7 +99,7 @@ This repository **auto-updates every 6 hours** using free public ATS APIs, `yc-o
 | **E2B** | Site Reliability Engineer - Platform | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/2a86d352-77a2-4b32-9b36-7a0cef76262f) |
 | **E2B** | Software Engineer, Infrastructure | `Early Builder (Team 12)` | YC (Y Combinator / Angels) | 12 | $250k–$350k | Onsite | [Apply](https://jobs.ashbyhq.com/e2b/b183352f-bfbb-42fa-9e8f-a03f42162b74) |
 
-*Showing 30 of 1568 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
+*Showing 30 of 1569 live startup roles. Explore all roles, OSS Backdoors, Funding RSS, & Equity Red-Flag Simulator in the [Live Web Portal](https://hemant2ai.github.io/Freshly-Funded-Startups-Hiring/) or [`Startup_Jobs.csv`](Startup_Jobs.csv).*
 <!-- RADAR_TABLE:END -->
 ---
 
